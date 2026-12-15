@@ -222,8 +222,8 @@ app.get('/api/home', wrap(async (req, res) => {
                 GROUP BY se.series_id, se.series_name
                 ORDER BY title_count DESC, se.series_name LIMIT 4`),
     pool.query(`SELECT o.order_name, o.description, se.series_id, se.series_name,
-                       json_agg(json_build_object('media_id', x.media_id, 'title', x.title,
-                                                  'position', e.position, 'skip', e.skip_flag)
+                       json_agg(json_build_object('media_id', x.media_id, 'title', x.title, 'media_type', x.media_type,
+                                                  'position', e.position, 'skip', e.skip_flag, 'note', e.skip_note)
                                 ORDER BY e.position) AS entries
                 FROM watch_order o
                 JOIN series se ON se.series_id = o.series_id
