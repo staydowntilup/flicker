@@ -101,7 +101,7 @@
     if (ftr) ftr.outerHTML = `
       <footer class="site-footer"><div class="wrap foot">
         <div><b>Flicker</b></div>
-        <nav aria-label="Footer">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a id="foot-acct" href="/login.html">Log in</a></nav>
+        <nav aria-label="Footer">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="/legal.html">Terms &amp; privacy</a><a id="foot-acct" href="/login.html">Log in</a></nav>
       </div></footer>`;
     const btn = $('.menu-btn');
     if (btn) btn.onclick = () => {
