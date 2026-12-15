@@ -23,6 +23,7 @@
 <script src="/site.js"></script>
 <script>
 const { $, esc, api, cover, score, plural, tile } = MG;
+document.body.classList.add('home');
 MG.ready.then(async () => {
   const [d, all] = await Promise.all([api('/api/home'), api('/api/series')]);
   if (d.error) { $('#app').innerHTML = '<div class="wrap"><p class="err">' + esc(d.error) + ' Refresh the page to try again.</p></div>'; return; }

@@ -429,3 +429,11 @@ h2{letter-spacing:-.01em}
   .hero-copy,.hero-copy h1,.hero-note{text-align:center}
   .hero-copy .btn{display:inline-block;margin:0 auto}
 }
+
+/* Letterboxd-style home: transparent header over hero, hides on scroll */
+body.home .site-header{position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg,rgba(10,8,6,.72),transparent);backdrop-filter:none;transition:transform .35s ease,background .35s ease}
+body.home .site-header.hide{transform:translateY(-110%)}
+body.home .hero-wide{padding:0}
+body.home .hero-bg{width:100%;height:min(88vh,52rem)}
+body.home .hero-copy{margin-top:-11rem}
+@media(max-width:44rem){body.home .hero-bg{height:72vh}body.home .hero-copy{margin-top:-8rem}}

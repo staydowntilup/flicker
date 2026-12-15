@@ -165,3 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/^Loading/.test(el.textContent)) el.outerHTML = '<div class="skel" aria-label="Loading"><div></div><div></div><div></div><div></div><div></div><div></div></div>';
   });
 });
+
+/* hide-on-scroll header */
+(function(){let last=0;addEventListener('scroll',()=>{const h=document.querySelector('.site-header');if(!h)return;const y=scrollY;h.classList.toggle('hide',y>420&&y>last);last=y;},{passive:true});})();
