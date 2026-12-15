@@ -411,3 +411,17 @@ li.watched .tile-art{opacity:.55}
   .flow-track li{flex-basis:10rem}
   .flow-track .cover{height:15rem}
 }
+
+/* Declutter pass */
+.features{display:none}
+.hero-note{opacity:.75}
+.chips{gap:.45rem}
+h2{letter-spacing:-.01em}
+.tile-meta,.mute{opacity:.85}
+@media(max-width:44rem){
+  .hero-sub{display:none}
+  .hero-note{margin-top:.6rem}
+  section{margin-bottom:1.6rem}
+  .opt-tag small{display:none}
+  .opt-tag{padding:.25rem .6rem}
+}
