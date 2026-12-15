@@ -31,7 +31,42 @@ pool.on('connect', client => client.query('SET search_path TO ' + (process.env.D
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
+
+/* Sessions stored in Postgres, so logins survive server restarts */
+class PgSessionStore extends session.Store {
+  constructor() {
+    super();
+    this.ready = pool.query(`CREATE TABLE IF NOT EXISTS session (
+      sid TEXT PRIMARY KEY, sess JSONB NOT NULL, expire TIMESTAMPTZ NOT NULL)`)
+      .catch(err => console.error('Session table error', err));
+  }
+  async get(sid, cb) {
+    try {
+      await this.ready;
+      const r = await pool.query('SELECT sess FROM session WHERE sid = $1 AND expire > now()', [sid]);
+      cb(null, r.rows.length ? r.rows[0].sess : null);
+    } catch (e) { cb(e); }
+  }
+  async set(sid, sess, cb) {
+    try {
+      await this.ready;
+      const expire = sess.cookie && sess.cookie.expires
+        ? new Date(sess.cookie.expires) : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+      await pool.query(`INSERT INTO session (sid, sess, expire) VALUES ($1, $2, $3)
+        ON CONFLICT (sid) DO UPDATE SET sess = EXCLUDED.sess, expire = EXCLUDED.expire`,
+        [sid, sess, expire]);
+      cb(null);
+    } catch (e) { cb(e); }
+  }
+  async destroy(sid, cb) {
+    try { await this.ready; await pool.query('DELETE FROM session WHERE sid = $1', [sid]); cb(null); }
+    catch (e) { cb(e); }
+  }
+  async touch(sid, sess, cb) { this.set(sid, sess, cb); }
+}
+
 app.use(session({
+  store: new PgSessionStore(),
   secret: process.env.SESSION_SECRET || 'dev-only-secret-change-me',
   resave: false,
   saveUninitialized: false,
