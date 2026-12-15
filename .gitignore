@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.sql.bak
+media_guide_backup.sql
+.DS_Store
