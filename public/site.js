@@ -114,9 +114,14 @@
     const el = $('#acct');
     if (!el) return;
     el.innerHTML = state.me
-      ? `<a href="/profile.html">${esc(state.me)}</a>
-         <form method="POST" action="/logout"><button type="submit" class="quiet">Log out</button></form>`
+      ? `<button type="button" class="acct-btn" aria-expanded="false">${esc(state.me)} \u25be</button>
+         <div class="acct-menu"><div class="who">Signed in as ${esc(state.me)}</div>
+         <a href="/profile.html">Profile</a><a href="/legal.html">Terms &amp; privacy</a>
+         <form method="POST" action="/logout"><button type="submit">Sign out</button></form></div>`
       : `<a href="/login.html">Log in</a><a class="btn" href="/register.html">Register</a>`;
+    const ab = el.querySelector('.acct-btn');
+    if (ab) ab.onclick = (e) => { e.stopPropagation(); const o = el.classList.toggle('open'); ab.setAttribute('aria-expanded', o); };
+    document.addEventListener('click', () => el.classList.remove('open'));
     const f = $('#foot-acct');
     if (f) { f.textContent = state.me ? 'Profile' : 'Log in'; f.href = state.me ? '/profile.html' : '/login.html'; }
   }

@@ -451,3 +451,20 @@ body.home .hero-copy{margin-top:-11rem}
 /* Netflix-style full-bleed scroll row */
 .flow-wrap{width:100vw;margin-left:calc(50% - 50vw)}
 .flow-track{padding-left:max(1.25rem,calc(50vw - 36rem));padding-right:2rem}
+
+/* Netflix-style account dropdown + mobile side menu */
+.acct{position:relative}
+.acct-btn{background:var(--amber);color:#15110e;font-weight:800;border:0;border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+.acct-menu{position:absolute;right:0;top:calc(100% + .6rem);width:15rem;background:#1c1713;border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:0 18px 50px rgba(0,0,0,.55);display:none;z-index:40}
+.acct.open .acct-menu{display:block}
+.acct-menu a,.acct-menu button{display:block;width:100%;text-align:left;padding:.7rem .8rem;border-radius:8px;color:var(--ink);background:none;border:0;font:inherit;cursor:pointer;text-decoration:none}
+.acct-menu a:hover,.acct-menu button:hover{background:rgba(255,255,255,.07)}
+.acct-menu .who{padding:.5rem .8rem;color:var(--mute);border-bottom:1px solid var(--line);margin-bottom:.4rem}
+@media(max-width:56rem){
+  .nav{position:fixed;top:0;right:0;height:100dvh;width:min(20rem,85vw);background:#1c1713;flex-direction:column;align-items:stretch;gap:.4rem;padding:4.5rem 1.2rem 1.5rem;transform:translateX(105%);transition:transform .35s ease;z-index:35;box-shadow:-18px 0 50px rgba(0,0,0,.5);overflow-y:auto}
+  .nav.open{transform:none}
+  .nav a{padding:.8rem .6rem;font-size:1.05rem}
+  .menu-btn{position:relative;z-index:36}
+  .acct-menu{position:static;width:auto;box-shadow:none;border:0;background:transparent;padding:0}
+  .hsearch{margin-top:.6rem}
+}
