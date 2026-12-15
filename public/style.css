@@ -439,10 +439,15 @@ body.home .hero-copy{margin-top:-11rem}
 @media(max-width:44rem){body.home .hero-bg{height:72vh}body.home .hero-copy{margin-top:-8rem}}
 
 /* Flush posters, centered home order */
-.flow-track .cover,.tiles .cover{border:0}
 .flow-wrap{background:transparent;border:0;box-shadow:none}
 @media(max-width:44rem){
   .flow h2,.flow-sub{text-align:center;margin-left:auto;margin-right:auto}
   .flow .tabs{justify-content:center}
   .flow-key{justify-content:center}
 }
+
+.flow-fade{background:none}
+
+/* Netflix-style full-bleed scroll row */
+.flow-wrap{width:100vw;margin-left:calc(50% - 50vw)}
+.flow-track{padding-left:max(1.25rem,calc(50vw - 36rem));padding-right:2rem}
