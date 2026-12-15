@@ -122,8 +122,8 @@ a.row:hover b{text-decoration:underline}
 /* ---------- Home hero (full-width picture, fades into the page) ---------- */
 .hero-wide{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.5rem 1.25rem 1rem;overflow:hidden}
 .hero-bg{position:relative;z-index:0;width:min(100%,1150px);height:clamp(18rem,50vh,30rem);
-  -webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 44%,#000 35%,transparent 100%);
-  mask-image:radial-gradient(ellipse 50% 52% at 50% 44%,#000 35%,transparent 100%)}
+  -webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,#000 55%,transparent 100%);
+  mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,#000 55%,transparent 100%)}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:40% 0%;display:block}
 .hero-copy{position:relative;z-index:1;max-width:44rem;margin-top:-6.5rem}
 .hero-copy h1{font:800 clamp(2.1rem,4.4vw,3.2rem)/1.12 Fraunces,Georgia,serif;letter-spacing:-.01em;
