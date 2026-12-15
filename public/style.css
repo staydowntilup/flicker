@@ -401,9 +401,9 @@ li.watched .tile-art{opacity:.55}
 /* Mobile home: preview-style hero, desktop unchanged */
 @media(max-width:44rem){
   .hero-wide{padding:0 0 1rem;text-align:left;align-items:stretch}
-  .hero-bg{width:100%;height:62vh;border-radius:0}
+  .hero-bg{width:100%;height:52vh;border-radius:0}
   .hero-bg img{object-position:55% 20%}
-  .hero-copy{margin:-9rem 0 0;padding:0 1.1rem;max-width:none}
+  .hero-copy{margin:-7.5rem 0 0;padding:0 1.1rem;max-width:none}
   .hero-copy h1{font-size:2.15rem}
   .hero-sub{font-size:1.05rem}
   .hero-wide .chips,.hero-wide .btn-row{justify-content:flex-start}
