@@ -39,13 +39,14 @@ async function init() {
     <p class="lede">Search by title, or narrow things down by type and genre.</p>
     <div class="filters">
       <input id="q" type="search" placeholder="Search by title" aria-label="Search by title" value="${esc(f.q)}">
-      <select id="type" aria-label="Type">${opt('', 'All types', f.type)}${opt('movie', 'Movies', f.type)}${opt('show', 'Shows', f.type)}${opt('book', 'Books', f.type)}</select>
       <select id="genre" aria-label="Genre">${opt('', 'All genres', f.genre)}${genres.map(x => opt(x, x, f.genre)).join('')}</select>
       <select id="sort" aria-label="Sort by">${opt('title', 'Title A to Z', f.sort)}${opt('rating', 'Highest rated', f.sort)}${opt('newest', 'Newest first', f.sort)}</select>
     </div>
+    <div class="type-chips" role="group" aria-label="Type">${[['','All'],['movie','Movies'],['show','Shows'],['book','Books']].map(([v,t]) => `<button type="button" data-type="${v}" aria-pressed="${f.type === v}">${t}</button>`).join('')}</div>
     <div class="count"><span class="mute" id="count" aria-live="polite"></span><button type="button" class="quiet" id="clear" hidden>Clear filters</button></div>
     <div id="results"></div>`;
-  for (const k of ['q', 'type', 'genre', 'sort']) {
+  document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { f.type = b.dataset.type; document.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', x === b)); load(); });
+  for (const k of ['q', 'genre', 'sort']) {
     $('#' + k).oninput = e => {
       f[k] = e.target.value;
       clearTimeout(timer);
@@ -54,7 +55,7 @@ async function init() {
   }
   $('#clear').onclick = () => {
     Object.assign(f, { q: '', type: '', genre: '', sort: 'title' });
-    for (const k of Object.keys(f)) $('#' + k).value = f[k];
+    for (const k of ['q','genre','sort']) $('#' + k).value = f[k]; document.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', x.dataset.type === ''));
     load();
   };
   load();

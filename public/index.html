@@ -45,13 +45,13 @@ MG.ready.then(async () => {
     </section>
 
     <div class="wrap home-body">
-      <section class="flow" id="flow" hidden>
+      <div id="continue"></div><section class="flow" id="flow" hidden>
         
         <h2 id="flow-title"></h2>
         <p class="mute flow-sub" id="flow-sub"></p>
         <div class="tabs" id="flow-series" role="group" aria-label="Choose a series"></div>
         <div class="tabs" id="flow-orders" role="group" aria-label="Choose an order"></div>
-        <ol class="flow-track" id="flow-track"></ol>
+        <div class="flow-wrap"><ol class="flow-track" id="flow-track"></ol><div class="flow-fade"><button type="button" class="flow-arrow" id="flow-next" aria-label="Scroll viewing order">\u203a</button></div></div><p class="mute" id="flow-progress-note"></p><div class="progress" id="flow-progress" hidden><i></i></div>
         <p class="flow-key"><span title="Watch in this order"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg> Watch in order</span><span title="Optional, safe to skip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" y1="5" x2="19" y2="19"/></svg> Optional</span></p>
         <p id="flow-link"></p>
       </section>
@@ -94,20 +94,22 @@ MG.ready.then(async () => {
 
   /* ---------- Viewing-order strip ---------- */
   const flow = $('#flow');
+  const watched = new Set(JSON.parse(localStorage.getItem('flicker-watched') || '[]'));
+  const saveWatched = () => localStorage.setItem('flicker-watched', JSON.stringify([...watched]));
   const seriesCache = {};
   let cur = { id: null, order: 0 };
   const startId = (featured[0] && featured[0].series_id) || (spot && spot.series_id);
 
   const stepHtml = (e, i, n) => {
     const skip = !!e.skip;
-    return `<li class="${skip ? 'skip' : ''}">
+    return `<li class="${skip ? 'skip' : ''}${watched.has(String(e.media_id)) ? ' watched' : ''}">
       <div class="step"><span class="num">${esc(e.position ?? i + 1)}</span>${i < n - 1 ? '<span class="rail"></span>' : ''}</div>
       <a class="flow-card" href="/media.html?id=${e.media_id}" ${e.note ? `title="${esc(e.note)}"` : ''}>
         <span class="tile-art">${cover(e.title, e.media_type || 'movie', '', MG.mediaImg(e.media_id))}</span>
         <span class="tile-title">${esc(e.title)}</span>
         ${i === 0 && !skip ? '<span class="start-tag">Start here</span>' : ''}
         ${skip ? `<span class="opt-tag">Optional${e.note ? '<small>' + esc(e.note) + '</small>' : ''}</span>` : ''}
-      </a></li>`;
+      </a><button type="button" class="watched-btn" data-w="${e.media_id}" aria-pressed="${watched.has(String(e.media_id))}">${watched.has(String(e.media_id)) ? 'Watched' : 'Mark watched'}</button></li>`;
   };
 
   function drawFlow() {
@@ -124,6 +126,11 @@ MG.ready.then(async () => {
     const n = o.entries.length;
     $('#flow-track').innerHTML = o.entries.map((e, i) => stepHtml(e, i, n)).join('');
     $('#flow-track').scrollLeft = 0;
+    const done = o.entries.filter(e => watched.has(String(e.media_id))).length;
+    $('#flow-progress').hidden = false;
+    $('#flow-progress i').style.width = (o.entries.length ? Math.round(done / o.entries.length * 100) : 0) + '%';
+    $('#flow-progress-note').textContent = done + ' of ' + o.entries.length + ' watched';
+    localStorage.setItem('flicker-last', JSON.stringify({ id: s.series_id, name: s.series_name, order: o.order_name }));
     $('#flow-link').innerHTML = `<a href="/series.html?id=${s.series_id}">See every order for ${esc(s.series_name)}</a>`;
   }
 
@@ -140,9 +147,14 @@ MG.ready.then(async () => {
   flow.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.id === 'flow-next') { $('#flow-track').scrollBy({ left: 340, behavior: 'smooth' }); return; }
+    if (b.dataset.w) { watched.has(b.dataset.w) ? watched.delete(b.dataset.w) : watched.add(b.dataset.w); saveWatched(); drawFlow(); return; }
     if (b.dataset.s) showSeries(b.dataset.s);
     else if (b.dataset.o) { cur.order = +b.dataset.o; drawFlow(); }
   });
+  try { const last = JSON.parse(localStorage.getItem('flicker-last') || 'null');
+    if (last && last.id) $('#continue').innerHTML = '<div class="continue"><div class="grow"><b>Continue ' + esc(last.name) + '</b><br><span class="mute">' + esc(last.order || '') + '</span></div><a class="btn" href="/series.html?id=' + last.id + '">Resume</a></div>';
+  } catch (e) {}
   if (startId) showSeries(startId);
 });
 </script>

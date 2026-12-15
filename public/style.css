@@ -357,3 +357,26 @@ img{max-width:100%}
 
 .ic{width:1em;height:1em;vertical-align:-.12em;display:inline-block}
 .legend span,.flow-key span{display:inline-flex;align-items:center;gap:.35rem}
+
+/* UI additions Dec 2026 */
+.flow-wrap{position:relative}
+.flow-fade{position:absolute;right:0;top:0;bottom:1rem;width:4.5rem;background:linear-gradient(90deg,transparent,var(--bg));display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
+.flow-arrow{pointer-events:auto;width:2.4rem;height:2.4rem;border-radius:50%;padding:0;display:grid;place-items:center;font-size:1.2rem}
+.type-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.type-chips button{background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:999px;font-weight:400}
+.type-chips button[aria-pressed=true]{background:var(--amber);color:#15110e;border-color:var(--amber);font-weight:700}
+.progress{height:.6rem;background:var(--line);border-radius:99px;overflow:hidden;margin:.4rem 0 .8rem}
+.progress i{display:block;height:100%;background:var(--amber);transition:width .3s}
+.watched-btn{margin-top:.4rem;background:none;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;font-size:.8rem;font-weight:400}
+.watched-btn[aria-pressed=true]{color:#15110e;background:var(--teal);border-color:var(--teal);font-weight:700}
+li.watched .tile-art{opacity:.55}
+.continue{display:flex;gap:1rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:0 0 1.5rem}
+.continue .grow{flex:1;min-width:0}
+.skel{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:1.1rem}
+.skel div{aspect-ratio:2/3;border-radius:6px;background:linear-gradient(100deg,var(--panel) 40%,var(--panel-2) 50%,var(--panel) 60%);background-size:200% 100%;animation:skel 1.2s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+#back-top{position:fixed;right:1rem;bottom:1rem;z-index:40;width:2.8rem;height:2.8rem;border-radius:50%;padding:0;display:none;place-items:center;font-size:1.1rem;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#back-top.show{display:grid}
+
+.filters{grid-template-columns:2fr 1fr 1fr}
+@media(max-width:52rem){.filters{grid-template-columns:1fr 1fr}}

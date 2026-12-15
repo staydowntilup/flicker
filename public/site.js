@@ -153,3 +153,15 @@
 
   window.MG = { $, esc, api, cover, nextImg, seriesImg, mediaImg, score, meter, plural, tile, mountOrders, ready, state };
 })();
+
+/* Back to top + skeleton loading */
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.createElement('button');
+  b.id = 'back-top'; b.type = 'button'; b.textContent = '\u2191'; b.setAttribute('aria-label', 'Back to top');
+  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  document.body.append(b);
+  addEventListener('scroll', () => b.classList.toggle('show', scrollY > 600), { passive: true });
+  document.querySelectorAll('main .mute').forEach(el => {
+    if (/^Loading/.test(el.textContent)) el.outerHTML = '<div class="skel" aria-label="Loading"><div></div><div></div><div></div><div></div><div></div><div></div></div>';
+  });
+});
