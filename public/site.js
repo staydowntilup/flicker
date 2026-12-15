@@ -100,7 +100,7 @@
     const ftr = $('#site-footer');
     if (ftr) ftr.outerHTML = `
       <footer class="site-footer"><div class="wrap foot">
-        <div><b>Flicker</b><br><span class="mute">Find out where to start, and what you can skip.</span></div>
+        <div><b>Flicker</b></div>
         <nav aria-label="Footer">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a id="foot-acct" href="/login.html">Log in</a></nav>
       </div></footer>`;
     const btn = $('.menu-btn');

@@ -35,8 +35,8 @@ async function load() {
       </div>
     </div>
     <div class="statbox">
-      <div><b>${d.review_count}</b><span class="mute">${d.review_count == 1 ? 'review' : 'reviews'}</span></div>
-      <div><b>${d.avg_rating ?? 'None'}</b><span class="mute">average rating you give</span></div>
+      <div><b>${d.review_count}</b><span class="mute">⭐ reviews</span></div>
+      <div><b>${d.avg_rating ?? 'None'}</b><span class="mute">📊 your average</span></div>
     </div>
     <h2 style="margin-top:1.5rem">Your reviews</h2>
     <div id="mine">${d.reviews.length ? d.reviews.map(r => `

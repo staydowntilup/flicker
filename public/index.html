@@ -40,19 +40,19 @@ MG.ready.then(async () => {
         <p class="hero-sub">Movies, shows and books, with a clear path through every series.</p>
         ${me ? '<a class="btn big" href="/browse.html">Browse the guide</a>'
              : '<a class="btn big" href="/register.html">Get started, it\'s free</a>'}
-        <p class="hero-note">${s.titles} titles in ${s.series} series, with ${s.reviews} reviews from ${s.members} members.</p>
+        <p class="hero-note" aria-label="${s.titles} titles, ${s.series} series, ${s.reviews} reviews, ${s.members} members">🎬 ${s.titles} &nbsp;·&nbsp; 📚 ${s.series} &nbsp;·&nbsp; ⭐ ${s.reviews} &nbsp;·&nbsp; 👥 ${s.members}</p>
       </div>
     </section>
 
     <div class="wrap home-body">
       <section class="flow" id="flow" hidden>
-        <p class="eyebrow">Viewing order</p>
+        
         <h2 id="flow-title"></h2>
         <p class="mute flow-sub" id="flow-sub"></p>
         <div class="tabs" id="flow-series" role="group" aria-label="Choose a series"></div>
         <div class="tabs" id="flow-orders" role="group" aria-label="Choose an order"></div>
         <ol class="flow-track" id="flow-track"></ol>
-        <p class="flow-key"><span><i class="k go"></i>Watch in this order</span><span><i class="k opt"></i>Optional, safe to skip</span></p>
+        <p class="flow-key"><span title="Watch in this order">▶️ Watch in order</span><span title="Optional, safe to skip">⏭️ Optional</span></p>
         <p id="flow-link"></p>
       </section>
 
