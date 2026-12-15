@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<title>Flicker preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15110e;color:#f4ead9;font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}
+.side{width:64px;flex:none;background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:22px;color:#b3a28d;position:sticky;top:0;height:100vh}
+.logo{width:34px;height:34px;border-radius:9px;background:#ffb224;color:#15110e;display:grid;place-items:center;font-weight:900}
+.side a{font-size:19px}.side a.on{color:#ffb224}
+.main{flex:1;min-width:0;max-width:1200px;margin:0 auto;width:100%}
+.top{display:flex;gap:20px;align-items:center;padding:18px 24px;color:#b3a28d;flex-wrap:wrap}
+.top b{color:#f4ead9;letter-spacing:.14em}.top .sp{flex:1}
+.top a:hover{color:#ffb224}
+.hero{margin:6px 24px;border-radius:18px;padding:52px 40px;background:linear-gradient(90deg,rgba(21,17,14,.95) 32%,rgba(21,17,14,.2)),url(/images/hero.jpg) center/cover}
+.tag{display:inline-block;border:1px solid #ff7a45;color:#ff7a45;border-radius:99px;padding:3px 12px;font-size:11px;letter-spacing:.1em;font-weight:700}
+.hero h1{font:800 clamp(2rem,4.5vw,3.2rem)/1.12 Fraunces,Georgia,serif;margin:16px 0 10px;max-width:520px}
+.hero p{color:#e6d8c3;max-width:460px;margin:0 0 24px}
+.btn{background:#ffb224;color:#15110e;font-weight:700;border-radius:9px;padding:12px 22px;display:inline-block}
+.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:12px 18px;display:inline-block;margin-left:10px}
+.sec{padding:28px 24px 8px}.sec h2{margin:0 0 16px;font:700 1.35rem Fraunces,Georgia,serif}
+.row{display:flex;gap:16px;overflow-x:auto;padding-bottom:14px;scrollbar-width:thin}
+.card{flex:0 0 150px}.card img{width:150px;height:225px;object-fit:cover;border-radius:12px;display:block}
+.card p{margin:8px 0 0;font-size:.92rem}.card .mute{color:#b3a28d;font-size:.85rem}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:0 24px 40px}
+.scard{background:#211a15;border:1px solid #3b3027;border-radius:14px;padding:20px}
+.scard b{font-size:1.1rem}.scard p{color:#b3a28d;margin:6px 0 0}
+.note{margin:0 24px 30px;color:#b3a28d;font-size:.9rem}
+@media(max-width:700px){.side{display:none}.hero{padding:36px 22px;margin:6px 14px}.sec,.series{padding-left:14px;padding-right:14px}.top{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Preview">
+<a class="logo" href="/">F</a>
+<a class="on" href="/" title="Home">&#8962;</a>
+<a href="/browse.html" title="Browse">&#9711;</a>
+<a href="/series.html" title="Series">&#9783;</a>
+<a href="/profile.html" title="Profile">&#9733;</a>
+</nav>
+<div class="main">
+<header class="top"><b>FLICKER</b><a href="/browse.html?type=movie">Movies</a><a href="/browse.html?type=show">Shows</a><a href="/series.html">Series</a><a href="/browse.html?type=book">Books</a><span class="sp"></span><a href="/browse.html">Search</a><a href="/login.html">Log in</a></header>
+<section class="hero">
+<span class="tag">FEATURED SERIES</span>
+<h1>Star Wars, in the right order</h1>
+<p>Chronological, release, or Machete. See what to watch first, and what you can skip.</p>
+<a class="btn" href="/series.html">Start watching</a><a class="ghost" href="/browse.html">Browse all</a>
+</section>
+<section class="sec"><h2>Popular titles</h2><div class="row" id="popular"><p class="mute">Loading...</p></div></section>
+<section class="sec"><h2>Featured series</h2></section>
+<div class="series" id="series"></div>
+<p class="note">Preview only. The live home page is unchanged. <a href="/" style="color:#ffb224">Back to Flicker</a></p>
+</div></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+Promise.all([fetch('/api/home').then(r=>r.json()),fetch('/api/series').then(r=>r.json())]).then(([d,all])=>{
+  document.getElementById('popular').innerHTML=(d.topRated||[]).slice(0,10).map(t=>
+    `<a class="card" href="/media.html?id=${t.media_id}"><img src="/images/media/${t.media_id}.jpg" alt="" loading="lazy" onerror="this.style.background='#2b221b'"><p>${esc(t.title)}</p><p class="mute">${esc(t.year||'')} &middot; ${esc(t.avg_rating||'Not rated')}</p></a>`).join('');
+  const feat=['Star Wars','Marvel / MCU','Dune','Jurassic Park'];
+  document.getElementById('series').innerHTML=(Array.isArray(all)?all:[]).filter(s=>feat.includes(s.series_name)).map(s=>
+    `<a class="scard" href="/series.html?id=${s.series_id}"><b>${esc(s.series_name)}</b><p>${s.title_count} titles</p></a>`).join('');
+}).catch(()=>{document.getElementById('popular').innerHTML='<p>Could not load titles.</p>'});
+</script>
+</body>
+</html>
