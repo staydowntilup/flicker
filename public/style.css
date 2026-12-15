@@ -301,3 +301,43 @@ button:hover,.btn:hover{transform:translateY(-1px)}
 
 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5ead9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center;padding-right:2.2rem;cursor:pointer}
 .filters input,.filters select{height:2.9rem}
+
+/* ---------- No accent lines + mobile friendly (Dec 2026) ---------- */
+.cover{border-top:1px solid rgba(255,255,255,.08)}
+.cover.small{border-top-width:1px}
+.row{border-left:1px solid var(--line)}
+.path{border-left:0;border-radius:6px}
+.nav a{border-bottom:0}
+.nav a.btn{border-bottom:1px solid var(--amber)}
+.site-header{border-bottom:0}
+.site-footer{border-top:0}
+.tile:hover .cover,.flow-card:hover .cover{border-color:rgba(255,255,255,.25)}
+img{max-width:100%}
+@media(max-width:44rem){
+  .wrap{padding:0 1rem}
+  main.wrap{padding-top:1rem}
+  body{font-size:15.5px}
+  input,select,textarea{font-size:16px;min-height:2.75rem}
+  button,.btn,.chip,.tabs button{min-height:2.75rem;display:inline-flex;align-items:center;justify-content:center}
+  .nav a{padding:.65rem 0;width:100%}
+  .nav{gap:.2rem}
+  .brand-logo{height:2.2rem}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.8rem}
+  .flow-track li{flex-basis:8.5rem}
+  .hero-copy h1{font-size:1.9rem}
+  .hero-sub{font-size:1rem}
+  .hero-bg{height:14rem}
+  .hero-copy{margin-top:-3.5rem}
+  .stats{gap:.3rem 1rem}
+  .auth{padding:1.4rem 1.1rem;margin:1rem auto}
+  .detail{gap:1.2rem}
+  .row{gap:.7rem;padding:.7rem .8rem}
+  .picker span{width:2.75rem;height:2.75rem}
+  .toast{left:1rem;right:1rem;transform:none}
+  .foot{flex-direction:column}
+  h2{margin-top:1.8rem}
+}
+@media(max-width:24rem){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .tiles.six{grid-template-columns:repeat(2,1fr)}
+}
