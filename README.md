@@ -1,33 +1,44 @@
-# Flicker — Media Guide
+# Flicker
 
-A website for finding movies, shows, and books, and seeing what order to
-watch or read them in.
+Flicker tells you where to start a series. It shows the order to watch or
+read in. It marks the titles you can skip.
 
-## What it does
+Live site: https://flickerguide.com
 
-- Browse and search 43 titles across 6 series, by type and genre
-- See top-rated and newest titles, and every series' watch order
-- Create an account, log in, and rate titles 1–10 and write reviews
-- Your profile shows your reviews — you can edit or delete them there
-- A "Road to Doomsday" page with the 15 titles to watch before
-  *Avengers: Doomsday* (in theaters Dec 18, 2026), with a checklist
+## Features
 
-## How it's built
+- Browse and search 218 titles in 14 series. Filter by type and genre.
+- See the viewing order for each series. Optional titles carry a note.
+- Create an account. Rate titles from 1 to 10. Write reviews.
+- Edit or delete your reviews from your profile.
+- Track the 15 titles to watch before *Avengers: Doomsday*. The film
+  opens on December 18, 2026.
 
-- **Server:** Node.js + Express (`server.js`)
-- **Database:** PostgreSQL (`media_guide`, `guide` schema) — see
-  `01_create_tables.sql`, `02_create_roles.sql`, `03_seed_tables.sql`
-- **Pages:** HTML in `public/`, styled with `public/style.css`,
-  JavaScript in `public/site.js`
+## Stack
 
-## Run it
+- **Server:** Node.js and Express. The entry point is `server.js`.
+- **Database:** PostgreSQL. The schema is `guide`.
+- **Pages:** HTML files in `public/`. Styles are in `public/style.css`.
+  Shared JavaScript is in `public/site.js`.
+
+## Run it locally
+
+You need a running PostgreSQL database.
+
+1. Create the tables. Run `sql/01_create_tables.sql`.
+2. Load the data. Run `sql/03_seed_tables_final.sql`.
+3. Install the dependencies and start the server.
 
 ```bash
 npm install
-node server.js
+DB_NAME=your_db DB_SCHEMA=guide DB_PASSWORD=your_password node server.js
 ```
 
-Then open http://localhost:3000
+4. Open http://localhost:3000.
 
-The database must be running first. Set `DATABASE_URL`, or
-`DB_PASSWORD` (plus `DB_USER`, `DB_NAME`, `DB_HOST` if different).
+## Environment variables
+
+Set `DATABASE_URL` for a hosted database. For a local database, set
+`DB_PASSWORD`. Set `DB_USER`, `DB_NAME`, and `DB_HOST` only if they differ
+from the defaults. Set `DB_SCHEMA=guide`. Set `SESSION_SECRET` to a long
+random value in production.
