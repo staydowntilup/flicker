@@ -35,8 +35,8 @@ async function load() {
       </div>
     </div>
     <div class="statbox">
-      <div><b>${d.review_count}</b><span class="mute">⭐ reviews</span></div>
-      <div><b>${d.avg_rating ?? 'None'}</b><span class="mute">📊 your average</span></div>
+      <div><b>${d.review_count}</b><span class="mute"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> reviews</span></div>
+      <div><b>${d.avg_rating ?? 'None'}</b><span class="mute"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> your average</span></div>
     </div>
     <h2 style="margin-top:1.5rem">Your reviews</h2>
     <div id="mine">${d.reviews.length ? d.reviews.map(r => `

@@ -354,3 +354,6 @@ img{max-width:100%}
 .hsearch button{display:inline-flex;align-items:center}
 .tabs{align-items:stretch}
 @media(max-width:44rem){.bar .nav{order:5}.bar .acct{order:2;margin-left:auto}}
+
+.ic{width:1em;height:1em;vertical-align:-.12em;display:inline-block}
+.legend span,.flow-key span{display:inline-flex;align-items:center;gap:.35rem}
