@@ -158,9 +158,12 @@ MG.ready.then(async () => {
     if (b.dataset.s) showSeries(b.dataset.s);
     else if (b.dataset.o) { cur.order = +b.dataset.o; drawFlow(); }
   });
-  try { const last = JSON.parse(localStorage.getItem('flicker-last') || 'null');
-    if (last && last.id) $('#continue').innerHTML = '<div class="continue"><div class="grow"><b>Continue ' + esc(last.name) + '</b><br><span class="mute">' + esc(last.order || '') + '</span></div><a class="btn" href="/series.html?id=' + last.id + '">Resume</a></div>';
-  } catch (e) {}
+  fetch('/api/me').then(r => r.json()).then(me => {
+    if (!me || !me.username) return;
+    try { const last = JSON.parse(localStorage.getItem('flicker-last') || 'null');
+      if (last && last.id) $('#continue').innerHTML = '<div class="continue"><div class="grow"><b>Continue ' + esc(last.name) + '</b><br><span class="mute">' + esc(last.order || '') + '</span></div><a class="btn" href="/series.html?id=' + last.id + '">Resume</a></div>';
+    } catch (e) {}
+  }).catch(() => {});
   if (startId) showSeries(startId);
 });
 </script>
