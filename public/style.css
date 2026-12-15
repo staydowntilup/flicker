@@ -5,7 +5,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+body{margin:0;color:var(--ink);font:16px/1.6 'Public Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
   background:radial-gradient(ellipse at 85% -5%,rgba(255,178,36,.16),transparent 45%),radial-gradient(circle at 0% 100%,rgba(255,122,69,.09),transparent 45%),var(--bg);
   background-attachment:fixed;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;width:100%}
@@ -437,3 +437,12 @@ body.home .hero-wide{padding:0}
 body.home .hero-bg{width:100%;height:min(88vh,52rem)}
 body.home .hero-copy{margin-top:-11rem}
 @media(max-width:44rem){body.home .hero-bg{height:72vh}body.home .hero-copy{margin-top:-8rem}}
+
+/* Flush posters, centered home order */
+.flow-track .cover,.tiles .cover{border:0}
+.flow-wrap{background:transparent;border:0;box-shadow:none}
+@media(max-width:44rem){
+  .flow h2,.flow-sub{text-align:center;margin-left:auto;margin-right:auto}
+  .flow .tabs{justify-content:center}
+  .flow-key{justify-content:center}
+}
