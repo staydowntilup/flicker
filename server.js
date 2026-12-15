@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 3000;
 const searchPath = '-c search_path=' + (process.env.DB_SCHEMA || 'public');
 const pool = new Pool(
   process.env.DATABASE_URL
-    ? { connectionString: process.env.DATABASE_URL, options: searchPath }
+    ? { connectionString: process.env.DATABASE_URL }
     : {
         host: process.env.DB_HOST || 'localhost',
         port: Number(process.env.DB_PORT || 5432),
@@ -24,6 +24,8 @@ const pool = new Pool(
       }
 );
 pool.on('error', err => console.error('Database pool error', err));
+/* Set the schema on each connection (works with pooled database hosts) */
+pool.on('connect', client => client.query('SET search_path TO ' + (process.env.DB_SCHEMA || 'public')));
 
 /* Read form data and JSON */
 app.use(express.urlencoded({ extended: false }));
