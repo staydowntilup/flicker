@@ -341,3 +341,16 @@ img{max-width:100%}
   .tiles{grid-template-columns:repeat(2,1fr)}
   .tiles.six{grid-template-columns:repeat(2,1fr)}
 }
+
+/* Alignment fixes Dec 2026 */
+.bar .brand{order:1}.bar .nav{order:2}.bar .acct{order:3}.bar .menu-btn{order:4}
+.flow-track{align-items:stretch}
+.flow-track li{display:flex;flex-direction:column}
+.flow-card{display:flex;flex-direction:column;flex:1}
+.flow-card .tile-title{min-height:2.6em}
+.flow-card .opt-tag,.flow-card .start-tag{margin-top:auto;align-self:flex-start}
+.opt-tag{max-width:100%}
+.hsearch{display:flex;gap:.4rem;align-items:stretch}
+.hsearch button{display:inline-flex;align-items:center}
+.tabs{align-items:stretch}
+@media(max-width:44rem){.bar .nav{order:5}.bar .acct{order:2;margin-left:auto}}
