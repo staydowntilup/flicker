@@ -380,3 +380,20 @@ li.watched .tile-art{opacity:.55}
 
 .filters{grid-template-columns:2fr 1fr 1fr}
 @media(max-width:52rem){.filters{grid-template-columns:1fr 1fr}}
+
+/* Readability pass Dec 2026 */
+.opt-tag{font-size:.85rem;padding:.35rem .7rem}
+.opt-tag small{font-size:.82rem;line-height:1.45;color:#d8c9ae}
+.tile-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#back-top{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);opacity:.92}
+@media(max-width:44rem){
+  body{font-size:16px}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:1rem .9rem}
+  .tile-title{font-size:1rem}
+  .mute{font-size:.95rem}
+  h2{margin-top:2.2rem}
+  .features{gap:1.2rem}
+  .hsearch input{min-height:3rem;font-size:16px}
+  .flow-track li{flex-basis:9.5rem}
+  .opt-tag small{font-size:.85rem}
+}
