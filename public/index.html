@@ -40,12 +40,7 @@ MG.ready.then(async () => {
 
   $('#app').innerHTML = `
     <section class="hero-wide">
-      <div class="hero-bg"><img id="hero-img" src="/images/hero.jpg" alt="" fetchpriority="high"></div>
-<script>
-(function(){var h=new Date().getHours();
-var img=h<5?'/images/hero-jurassic.jpg':h<10?'/images/hero-dune.jpg':h<15?'/images/hero-starwars.jpg':h<20?'/images/hero-marvel.jpg':'/images/hero.jpg';
-document.getElementById('hero-img').src=img;})();
-</script>
+      <div class="hero-bg"><img src="${(h=>h<5?'/images/hero-jurassic.jpg':h<10?'/images/hero-dune.jpg':h<15?'/images/hero-starwars.jpg':h<20?'/images/hero-marvel.jpg':'/images/hero.jpg')(new Date().getHours())}" alt="" fetchpriority="high"></div>
       <div class="hero-copy">
         <h1>Find where to start.<br>See what you can <em>skip</em>.<br>Watch it in the right order.</h1>
         <p class="hero-sub">Pick a series. Follow the order. Skip what does not matter.</p>
