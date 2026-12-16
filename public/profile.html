@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=7">
 <title>Your profile: Flicker</title>
 </head>
 <body>
 <div id="site-header"></div>
 <main id="app" class="wrap"><p class="mute">Loading your profile...</p></main>
 <div id="site-footer"></div>
-<script src="/site.js"></script>
+<script src="/site.js?v=7"></script>
 <script>
 
 const { $, esc, api, score, plural, avatarFace } = MG;
@@ -28,7 +28,7 @@ async function load() {
 
   $('#app').innerHTML = `
     <div class="profile-head">
-      <div class="avatar big-av" aria-hidden="true">${avatarFace(d.avatar, d.username)}</div>
+      <label class="avatar big-av av-change" for="av-upload" title="Change profile picture">${avatarFace(d.avatar, d.username)}<span class="av-edit">Change</span></label><input id="av-upload" type="file" accept="image/*" hidden>
       <div>
         <h1 style="margin:0">${esc(d.username)}</h1>
         <p class="mute" style="margin:0">${esc(d.email)}, member since ${esc(d.join_date)}</p>
@@ -38,8 +38,6 @@ async function load() {
       <div><b>${d.review_count}</b><span class="mute"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> reviews</span></div>
       <div><b>${d.avg_rating ?? 'None'}</b><span class="mute"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> your average</span></div>
     </div>
-    <h2 style="margin-top:1.5rem">Profile picture</h2>
-    <p class="mute">Upload a picture. It shows in the header.</p>
     <p style="margin-top:1rem"><label class="btn ghost" for="av-upload">Upload your own picture</label>
     <input id="av-upload" type="file" accept="image/*" hidden></p>
     <h2 style="margin-top:1.5rem">Your reviews</h2>

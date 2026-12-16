@@ -495,3 +495,9 @@ body.home .hero-copy{margin-top:-11rem}
 
 .avatar-face.av-img{padding:0;overflow:hidden;background:none}
 .avatar-face.av-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Bigger header avatar, click to change */
+.bar .avatar-face{width:3rem;height:3rem;font-size:1.4rem;border-radius:10px}
+.av-change{position:relative;cursor:pointer;display:block}
+.av-edit{position:absolute;left:0;right:0;bottom:0;background:rgba(10,8,6,.75);color:#fff;font-size:.72rem;text-align:center;padding:.15rem 0;border-radius:0 0 14px 14px;opacity:0;transition:opacity .2s}
+.av-change:hover .av-edit{opacity:1}
