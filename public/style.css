@@ -632,8 +632,6 @@ button:active,.btn:active{transform:scale(.96)}
 }
 
 /* Pulse to confirm, dropdown dim, rubber-band row */
-@keyframes confirm-pulse{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
-.pulse{animation:confirm-pulse .55s var(--ease)}
 .watched-btn{transition:color .3s var(--ease)}
 body.acct-dim::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:29;animation:dim-in .6s var(--ease)}
 @keyframes dim-in{from{opacity:0}to{opacity:1}}
