@@ -41,6 +41,8 @@ async function load() {
     <h2 style="margin-top:1.5rem">Profile picture</h2>
     <p class="mute">Pick a color and a symbol. It shows in the header.</p>
     <div id="avatar-picker"></div>
+    <p style="margin-top:1rem"><label class="btn ghost" for="av-upload">Upload your own picture</label>
+    <input id="av-upload" type="file" accept="image/*" hidden></p>
     <h2 style="margin-top:1.5rem">Your reviews</h2>
     <div id="mine">${d.reviews.length ? d.reviews.map(r => `
       <div class="row t-${esc(r.media_type)}">
@@ -62,6 +64,18 @@ async function load() {
     const b = e.target.closest('button[data-av]'); if (!b) return;
     const r = await api('/api/avatar', { method: 'POST', body: JSON.stringify({ avatar: b.dataset.av }) });
     if (r.error) alert(r.error); else location.reload();
+  };
+  $('#av-upload').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = async () => {
+      const c = document.createElement('canvas'); c.width = c.height = 160;
+      const x = c.getContext('2d'); const s = Math.min(img.width, img.height);
+      x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 160, 160);
+      const r = await api('/api/avatar', { method: 'POST', body: JSON.stringify({ avatar: c.toDataURL('image/jpeg', 0.85) }) });
+      if (r.error) alert(r.error); else location.reload();
+    };
+    img.src = URL.createObjectURL(f);
   };
   $('#mine').onclick = async e => {
     const b = e.target.closest('button[data-del]');

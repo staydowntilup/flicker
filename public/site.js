@@ -77,6 +77,7 @@
   const state = { me: null, avatar: null };
   const AV_ICONS = {film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/>', rocket:'<path d="M12 2c3 2 5 6 5 10l-5 4-5-4c0-4 2-8 5-10z"/><circle cx="12" cy="9" r="2"/>', star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>', bolt:'<polygon points="13 2 4 14 11 14 9 22 20 9 13 9 13 2"/>', moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>', wave:'<path d="M2 12c3-4 6-4 10 0s7 4 10 0M2 17c3-4 6-4 10 0s7 4 10 0"/>', flame:'<path d="M12 2s6 5 6 10a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 2 3-3z"/>'};
   function avatarFace(av, name) {
+    if (av && av.startsWith('data:image/')) return `<span class="avatar-face av-img"><img src="${av}" alt=""></span>`;
     const [color, icon] = (av || 'amber:initial').split(':');
     const inner = icon && icon !== 'initial' && AV_ICONS[icon]
       ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AV_ICONS[icon]}</svg>`

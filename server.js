@@ -29,7 +29,7 @@ pool.on('connect', client => client.query('SET search_path TO ' + (process.env.D
 
 /* Read form data and JSON */
 app.use(express.urlencoded({ extended: false }));
-app.use(express.json());
+app.use(express.json({ limit: '300kb' }));
 
 
 /* Sessions stored in Postgres, so logins survive server restarts */
@@ -213,7 +213,8 @@ app.get('/api/me', wrap(async (req, res) => {
 app.post('/api/avatar', wrap(async (req, res) => {
   if (!req.session.memberId) return res.status(401).json({ error: 'Log in first.' });
   const a = String(req.body?.avatar || '');
-  if (!/^(amber|teal|coral|violet|green|blue|pink|gold):(initial|film|rocket|star|bolt|moon|wave|flame)$/.test(a))
+  if (!/^(amber|teal|coral|violet|green|blue|pink|gold):(initial|film|rocket|star|bolt|moon|wave|flame)$/.test(a) &&
+      !(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a) && a.length < 200000))
     return res.status(400).json({ error: 'Pick a picture from the list.' });
   await pool.query('ALTER TABLE member ADD COLUMN IF NOT EXISTS avatar TEXT');
   await pool.query('UPDATE member SET avatar = $1 WHERE member_id = $2', [a, req.session.memberId]);

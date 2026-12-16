@@ -492,3 +492,6 @@ body.home .hero-copy{margin-top:-11rem}
 #avatar-picker{display:grid;grid-template-columns:repeat(auto-fill,3rem);gap:.6rem;max-width:32rem}
 .av-pick{background:none;border:0;padding:0;cursor:pointer}
 .av-pick:hover .avatar-face{outline:2px solid var(--amber);outline-offset:2px}
+
+.avatar-face.av-img{padding:0;overflow:hidden;background:none}
+.avatar-face.av-img img{width:100%;height:100%;object-fit:cover;display:block}
