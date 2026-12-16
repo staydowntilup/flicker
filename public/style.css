@@ -615,3 +615,9 @@ button:active,.btn:active{transform:scale(.96)}
 
 [hidden]{display:none!important}
 .detail-stats{display:flex;gap:3rem;margin-top:1.4rem}.detail-stats b{font:900 3rem Fraunces,Georgia,serif;color:var(--amber);display:block;line-height:1}.detail-stats span{color:var(--mute)}
+
+/* Account dropdown alignment */
+.acct-menu form{margin:0}
+.acct-menu a,.acct-menu button{box-sizing:border-box;padding:.7rem .8rem!important;margin:0!important;line-height:1.35}
+.acct-menu a::after{display:none!important}
+.acct-menu .who{padding:.5rem .8rem}
