@@ -204,15 +204,30 @@ app.get('/logout', (req, res) => res.redirect('/'));
 app.get('/profile', (req, res) => res.redirect('/profile.html'));
 
 /* tells who is logged in */
-app.get('/api/me', (req, res) => res.json({ username: req.session.username || null }));
+app.get('/api/me', wrap(async (req, res) => {
+  if (!req.session.memberId) return res.json({ username: null, avatar: null });
+  await pool.query('ALTER TABLE member ADD COLUMN IF NOT EXISTS avatar TEXT');
+  const r = await pool.query('SELECT avatar FROM member WHERE member_id = $1', [req.session.memberId]);
+  res.json({ username: req.session.username || null, avatar: r.rows[0]?.avatar || null });
+}));
+app.post('/api/avatar', wrap(async (req, res) => {
+  if (!req.session.memberId) return res.status(401).json({ error: 'Log in first.' });
+  const a = String(req.body?.avatar || '');
+  if (!/^(amber|teal|coral|violet|green|blue|pink|gold):(initial|film|rocket|star|bolt|moon|wave|flame)$/.test(a))
+    return res.status(400).json({ error: 'Pick a picture from the list.' });
+  await pool.query('ALTER TABLE member ADD COLUMN IF NOT EXISTS avatar TEXT');
+  await pool.query('UPDATE member SET avatar = $1 WHERE member_id = $2', [a, req.session.memberId]);
+  res.json({ ok: true, avatar: a });
+}));
 
 /* The signed-in member's details, review stats, and reviews */
 app.get('/api/profile', wrap(async (req, res) => {
   if (!req.session.memberId) return res.status(401).json({ error: 'Log in to see your profile.' });
   const id = req.session.memberId;
+  await pool.query('ALTER TABLE member ADD COLUMN IF NOT EXISTS avatar TEXT');
 
   const [m, rv] = await Promise.all([
-    pool.query(`SELECT username, email, to_char(join_date, 'YYYY-MM-DD') AS join_date
+    pool.query(`SELECT username, email, avatar, to_char(join_date, 'YYYY-MM-DD') AS join_date
                 FROM member WHERE member_id = $1`, [id]),
     pool.query(`SELECT r.rating, r.review_text, to_char(r.review_date, 'YYYY-MM-DD') AS review_date,
                        x.media_id, x.title, x.media_type

@@ -476,3 +476,19 @@ body.home .hero-copy{margin-top:-11rem}
 .avatar-face{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:8px;background:linear-gradient(145deg,var(--amber),var(--coral));color:#15110e;font:800 1.15rem Fraunces,Georgia,serif}
 .acct-btn.avatar-btn{background:none;padding:0}
 @media(max-width:44rem){.nav .acct-btn{display:none}.menu-btn{margin-left:auto}}
+
+/* Profile picture picker */
+.avatar-face svg{width:1.35rem;height:1.35rem}
+.av-amber{background:linear-gradient(145deg,#ffb224,#ff7a45)}
+.av-teal{background:linear-gradient(145deg,#2dd4bf,#0e7490);color:#06231f}
+.av-coral{background:linear-gradient(145deg,#ff8a70,#e11d48);color:#2b060d}
+.av-violet{background:linear-gradient(145deg,#c4b5fd,#7c3aed);color:#1e1033}
+.av-green{background:linear-gradient(145deg,#86efac,#16a34a);color:#052e12}
+.av-blue{background:linear-gradient(145deg,#93c5fd,#2563eb);color:#0a1c3f}
+.av-pink{background:linear-gradient(145deg,#f9a8d4,#db2777);color:#330a1e}
+.av-gold{background:linear-gradient(145deg,#fde68a,#d97706);color:#332005}
+.big-av .avatar-face{width:4.5rem;height:4.5rem;font-size:2rem;border-radius:14px}
+.big-av .avatar-face svg{width:2.6rem;height:2.6rem}
+#avatar-picker{display:grid;grid-template-columns:repeat(auto-fill,3rem);gap:.6rem;max-width:32rem}
+.av-pick{background:none;border:0;padding:0;cursor:pointer}
+.av-pick:hover .avatar-face{outline:2px solid var(--amber);outline-offset:2px}
