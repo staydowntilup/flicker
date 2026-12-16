@@ -504,7 +504,7 @@ body.home .hero-copy{margin-top:-11rem}
 @media(hover:none){.av-edit{opacity:1}}
 
 /* ===== 2026-12-15 redesign: wordmark, transparent header, motion ===== */
-:root{--t:2s;--ease:cubic-bezier(.65,0,.35,1)}
+:root{--t:1.5s;--ease:cubic-bezier(.65,0,.35,1)}
 @keyframes rise2{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @keyframes ken2{from{transform:scale(1.14)}to{transform:scale(1.02)}}
 main{animation:rise2 var(--t) var(--ease) both}
