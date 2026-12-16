@@ -621,3 +621,12 @@ button:active,.btn:active{transform:scale(.96)}
 .acct-menu a,.acct-menu button{box-sizing:border-box;padding:.7rem .8rem!important;margin:0!important;line-height:1.35}
 .acct-menu a::after{display:none!important}
 .acct-menu .who{padding:.5rem .8rem}
+
+/* No underline bars; stats above play on mobile */
+.nav a::after,.text-act::after,.tabs button::after,.type-chips button::after,.watched-btn::after,.chip::after{display:none!important}
+.tabs button[aria-pressed=true],.type-chips button[aria-pressed=true]{color:var(--amber)}
+@media(max-width:44rem){
+  .hero-copy{display:flex;flex-direction:column}
+  .hero-note{order:2}
+  .hero-actions{order:3}
+}

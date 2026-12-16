@@ -96,7 +96,7 @@
     if (hdr) hdr.outerHTML = `
       <a class="skip-link" href="#app">Skip to content</a>
       <header class="site-header"><div class="bar wrap">
-        <a class="brand" href="/" aria-label="Flicker home"><svg class="wordmark" viewBox="0 0 220 52" aria-hidden="true"><defs><path id="arch" d="M4 42 Q110 6 216 42"/></defs><text><textPath href="#arch" startOffset="50%" text-anchor="middle">FLICKER</textPath></text></svg></a>
+        <a class="brand" href="/" aria-label="Flicker home"><svg class="wordmark" viewBox="0 0 220 40" aria-hidden="true"><text x="110" y="32" text-anchor="middle">FLICKER</text></svg></a>
         <button type="button" class="menu-btn avatar-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="avatar-face">?</span></button>
         <nav class="nav" id="site-nav" aria-label="Main">
           <span class="acct" id="acct"></span>
@@ -106,7 +106,7 @@
     const ftr = $('#site-footer');
     if (ftr) ftr.outerHTML = `
       <footer class="site-footer"><div class="wrap foot">
-        <div><a class="brand" href="/" aria-label="Flicker home"><svg class="wordmark" viewBox="0 0 220 52" aria-hidden="true"><defs><path id="arch-f" d="M4 42 Q110 6 216 42"/></defs><text><textPath href="#arch-f" startOffset="50%" text-anchor="middle">FLICKER</textPath></text></svg></a></div>
+        <div><a class="brand" href="/" aria-label="Flicker home"><svg class="wordmark" viewBox="0 0 220 40" aria-hidden="true"><text x="110" y="32" text-anchor="middle">FLICKER</text></svg></a></div>
         <nav aria-label="Footer">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="/legal.html">Terms &amp; privacy</a><a id="foot-acct" href="/login.html">Log in</a></nav>
       </div></footer>`;
     const btn = $('.menu-btn');
