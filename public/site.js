@@ -5,7 +5,7 @@
 
   const api = async (u, o) => {
     try {
-      const r = await fetch(u, o);
+      const r = await fetch(u, o && o.body ? { ...o, headers: { 'Content-Type': 'application/json', ...(o.headers || {}) } } : o);
       return await r.json();
     } catch {
       return { error: 'Could not reach the server. Check your connection and try again.' };
