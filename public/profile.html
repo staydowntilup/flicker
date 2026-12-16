@@ -39,8 +39,7 @@ async function load() {
       <div><b>${d.avg_rating ?? 'None'}</b><span class="mute"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> your average</span></div>
     </div>
     <h2 style="margin-top:1.5rem">Profile picture</h2>
-    <p class="mute">Pick a color and a symbol. It shows in the header.</p>
-    <div id="avatar-picker"></div>
+    <p class="mute">Upload a picture. It shows in the header.</p>
     <p style="margin-top:1rem"><label class="btn ghost" for="av-upload">Upload your own picture</label>
     <input id="av-upload" type="file" accept="image/*" hidden></p>
     <h2 style="margin-top:1.5rem">Your reviews</h2>
@@ -56,15 +55,6 @@ async function load() {
         <p style="margin:.4rem 0 0"><a href="/browse.html">Browse titles</a> and rate the ones you have seen or read.</p></div>`}</div>
     <form method="POST" action="/logout" style="margin-top:2rem"><button type="submit" class="btn ghost">Log out</button></form>`;
 
-  const colors = ['amber','teal','coral','violet','green','blue','pink','gold'];
-  const icons = ['initial','film','rocket','star','bolt','moon','wave','flame'];
-  $('#avatar-picker').innerHTML = colors.map(c => icons.map(i =>
-    `<button type="button" class="av-pick" data-av="${c}:${i}" aria-label="${c} ${i}">${avatarFace(c + ':' + i, d.username)}</button>`).join('')).join('');
-  $('#avatar-picker').onclick = async e => {
-    const b = e.target.closest('button[data-av]'); if (!b) return;
-    const r = await api('/api/avatar', { method: 'POST', body: JSON.stringify({ avatar: b.dataset.av }) });
-    if (r.error) alert(r.error); else location.reload();
-  };
   $('#av-upload').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const img = new Image();
