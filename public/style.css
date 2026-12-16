@@ -470,3 +470,9 @@ body.home .hero-copy{margin-top:-11rem}
   .acct-menu{position:static;width:auto;box-shadow:none;border:0;background:transparent;padding:0}
   .hsearch{margin-top:.6rem}
 }
+
+/* Avatar menu button */
+.avatar-btn{background:none;border:0;padding:0;cursor:pointer}
+.avatar-face{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:8px;background:linear-gradient(145deg,var(--amber),var(--coral));color:#15110e;font:800 1.15rem Fraunces,Georgia,serif}
+.acct-btn.avatar-btn{background:none;padding:0}
+@media(max-width:44rem){.nav .acct-btn{display:none}.menu-btn{margin-left:auto}}

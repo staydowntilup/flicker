@@ -85,7 +85,7 @@
       <a class="skip-link" href="#app">Skip to content</a>
       <header class="site-header"><div class="bar wrap">
         <a class="brand" href="/"><img class="brand-logo" src="/images/logo.svg" alt="">Flicker</a>
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <button type="button" class="menu-btn avatar-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="avatar-face">?</span></button>
         <nav class="nav" id="site-nav" aria-label="Main">
           <span class="acct" id="acct"></span>
           ${nav}
@@ -114,11 +114,13 @@
     const el = $('#acct');
     if (!el) return;
     el.innerHTML = state.me
-      ? `<button type="button" class="acct-btn" aria-expanded="false">${esc(state.me)} \u25be</button>
+      ? `<button type="button" class="acct-btn avatar-btn" aria-expanded="false" aria-label="Account menu"><span class="avatar-face">${esc(state.me.charAt(0).toUpperCase())}</span></button>
          <div class="acct-menu"><div class="who">Signed in as ${esc(state.me)}</div>
          <a href="/profile.html">Profile</a><a href="/legal.html">Terms &amp; privacy</a>
          <form method="POST" action="/logout"><button type="submit">Sign out</button></form></div>`
       : `<a href="/login.html">Log in</a><a class="btn" href="/register.html">Register</a>`;
+    const mf = document.querySelector('.menu-btn .avatar-face');
+    if (mf) mf.textContent = state.me ? state.me.charAt(0).toUpperCase() : '?';
     const ab = el.querySelector('.acct-btn');
     if (ab) ab.onclick = (e) => { e.stopPropagation(); const o = el.classList.toggle('open'); ab.setAttribute('aria-expanded', o); };
     document.addEventListener('click', () => el.classList.remove('open'));
