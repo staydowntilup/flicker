@@ -6,13 +6,13 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
 <title>Road to Doomsday: Flicker</title>
 <style>
-.mcu-hero{background:linear-gradient(135deg,#3b1d5e,#7a1f2b 55%,#b3541e);color:#fff;border-radius:10px;padding:2rem 1.5rem;margin:1rem 0 2rem}
-.mcu-hero h1{color:#fff;margin:.2rem 0 .5rem;font-size:2.4rem}
-.mcu-hero p{color:rgba(255,255,255,.9);max-width:42rem}
+.mcu-hero{background:radial-gradient(ellipse at 85% -10%,rgba(255,178,36,.22),transparent 55%),#1c1713;color:var(--ink);border-radius:18px;padding:2.4rem 1.8rem;margin:1rem 0 2rem}
+.mcu-hero h1{color:var(--ink);margin:.2rem 0 .5rem;font-size:2.4rem}
+.mcu-hero p{color:#e8dcc4;max-width:42rem}
 .mcu-hero .countdown{font:800 1.6rem Sora,system-ui,sans-serif;color:#ffd166;margin:.6rem 0}
 .countdown-timer{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
 .countdown-timer .unit{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);border-radius:10px;min-width:4.6rem;padding:.6rem .5rem;text-align:center}
@@ -44,7 +44,6 @@
 <div id="site-header"></div>
 <main id="app" class="wrap">
   <section class="mcu-hero">
-    <span class="tag">Flicker &middot; Marvel watch guide</span>
     <h1>Road to Doomsday</h1>
     <p class="countdown" id="countdown">Avengers: Doomsday is coming.</p>
     <div class="countdown-timer" id="countdown-timer" role="timer" aria-label="Time until Avengers: Doomsday opens">
@@ -54,19 +53,16 @@
       <span class="unit"><span class="cd-num" id="cd-seconds">--</span><span class="label">Seconds</span></span>
     </div>
     <p><strong>Avengers: Doomsday</strong> opens in US theaters on <strong>Friday, December 18, 2026</strong> (premiere December 14), directed by the Russo brothers, with Robert Downey Jr. as Doctor Doom.</p>
-    <p>Marvel's own description: heroes from three distinct universes are set on a deadly collision course — the Avengers of Earth-616, the Fantastic Four of Earth-828, and the X-Men of Earth-10005. And this is only part one: <strong>Avengers: Secret Wars</strong> follows in 2027.</p>
-    <p class="mute" style="color:rgba(255,255,255,.75)">Fifteen titles below, in Disney+'s official countdown order. Tick them off as you watch.</p>
-  </section>
+      </section>
 
   <div class="mcu-progress" role="status">
     <strong id="progress-text">0 of 15 watched</strong>
     <span class="mute" id="progress-note"></span>
     <div class="bar-meter"><span id="progress-fill" style="width:0%"></span></div>
-    <p style="margin:.6rem 0 0"><button type="button" class="quiet" id="reset-btn">Reset checklist</button></p>
+    <p style="margin:.6rem 0 0"><button type="button" class="text-act" id="reset-btn">Reset checklist</button></p>
   </div>
 
   <h2>The 15 to watch</h2>
-  <p class="lede">Disney+'s official &ldquo;Countdown to Avengers: Doomsday&rdquo; list, in order. Check each one off as you go — your ticks are saved in this browser.</p>
 
   <ol class="mcu-list" id="mcu-list">
     <li><label class="mcu-row"><input type="checkbox" data-slug="x-men"><img src="/images/mcu/x-men.jpg" alt="X-Men poster" loading="lazy"><span><span class="mcu-num">1 &middot; Movie &middot; 2000</span><br><span class="mcu-title">X-Men</span><p class="mcu-why">The original Fox X-Men are back in Doomsday, with the original actors. This is where that team starts.</p></span></label></li>
@@ -87,7 +83,6 @@
   </ol>
 
   <h2>One a day: finish the day before release</h2>
-  <p class="lede">One title a day from December 3 gets you through all 15 by December 17, the day before Doomsday opens.</p>
   <table class="mcu-plan">
     <tr><th>Day</th><th>Watch</th></tr>
     <tr><td>Thu, Dec 3</td><td>X-Men</td></tr>
@@ -106,10 +101,8 @@
     <tr><td>Wed, Dec 16</td><td>Thunderbolts*</td></tr>
     <tr><td>Thu, Dec 17</td><td>The Fantastic Four: First Steps</td></tr>
   </table>
-  <p class="mute">December 9 is the long day. Loki has two seasons. To split Loki over two days, start one day early.</p>
 
   <h2>Short on time? The fast track</h2>
-  <p class="lede">Six titles, one weekend. This is the short version — it skips a lot of context, but it covers the multiverse rules, the new Avengers, and the Fantastic Four.</p>
   <div class="fast-track">
     <a href="#mcu-list"><img src="/images/mcu/avengers-endgame.jpg" alt="Avengers: Endgame poster" loading="lazy"><span class="t">Avengers: Endgame (2019)</span></a>
     <a href="#mcu-list"><img src="/images/mcu/loki.jpg" alt="Loki poster" loading="lazy"><span class="t">Loki, Season 1 (2021)</span></a>
@@ -128,7 +121,7 @@
   </div>
 </main>
 <div id="site-footer"></div>
-<script src="/site.js?v=7"></script>
+<script src="/site.js?v=9"></script>
 <script>
 (function () {
   var KEY = 'flicker-mcu-watched';

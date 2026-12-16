@@ -6,15 +6,16 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
 <title>Log in: Flicker</title>
 </head>
-<body>
+<body class="auth-page">
 <div id="site-header"></div>
+<div class="poster-wall" aria-hidden="true"><img src="/images/media/1.jpg" alt="" loading="lazy"><img src="/images/media/55.jpg" alt="" loading="lazy"><img src="/images/media/92.jpg" alt="" loading="lazy"><img src="/images/media/64.jpg" alt="" loading="lazy"><img src="/images/media/118.jpg" alt="" loading="lazy"><img src="/images/media/40.jpg" alt="" loading="lazy"><img src="/images/media/191.jpg" alt="" loading="lazy"><img src="/images/media/20.jpg" alt="" loading="lazy"><img src="/images/media/8.jpg" alt="" loading="lazy"><img src="/images/media/103.jpg" alt="" loading="lazy"><img src="/images/media/77.jpg" alt="" loading="lazy"><img src="/images/media/150.jpg" alt="" loading="lazy"></div><div class="poster-veil" aria-hidden="true"></div>
 <main id="app" class="wrap">
   <section class="auth">
-    <h1>Log in</h1>
+    <h1>Welcome back.</h1>
     <div id="msg"></div>
     <form action="/login" method="POST">
       <input type="hidden" name="next" id="next">
@@ -22,13 +23,13 @@
       <input type="text" id="username" name="username" required autocomplete="username">
       <label for="password">Password</label>
       <input type="password" id="password" name="password" required autocomplete="current-password">
-      <button type="submit">Log in</button>
+      <button type="submit"><span>Log in</span></button>
     </form>
     <p class="alt">Need an account? <a href="/register.html" id="reg">Register</a></p>
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="/site.js?v=7"></script>
+<script src="/site.js?v=9"></script>
 <script>
 
 const p = new URLSearchParams(location.search);

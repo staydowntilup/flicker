@@ -6,8 +6,8 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
 <meta name="description" content="Find where to start a series, see the viewing order, and skip what does not matter.">
 <meta property="og:title" content="Flicker: where to start">
 <meta property="og:description" content="218 titles in 14 series, with viewing orders and optional titles marked.">
@@ -20,7 +20,7 @@
 <div id="site-header"></div>
 <main id="app"><section class="hero-wide"><div class="hero-copy"><h1>Find where to start.<br>See what you can <em>skip</em>.<br>Watch it in the right order.</h1><p class="hero-sub">Pick a series. Follow the order. Skip what does not matter.</p><p class="hero-note">218 titles in 14 series, with 71 reviews from 12 members.</p></div></section><div class="wrap"><div class="skel" aria-label="Loading"><div></div><div></div><div></div><div></div><div></div><div></div></div></div></main>
 <div id="site-footer"></div>
-<script src="/site.js?v=7"></script>
+<script src="/site.js?v=9"></script>
 <script>
 const { $, esc, api, cover, score, plural, tile } = MG;
 document.body.classList.add('home');
@@ -45,8 +45,7 @@ MG.ready.then(async () => {
       <div class="hero-copy">
         <h1>Find where to start.<br>See what you can <em>skip</em>.<br>Watch it in the right order.</h1>
         <p class="hero-sub">Pick a series. Follow the order. Skip what does not matter.</p>
-        ${me ? '<a class="btn big" href="/browse.html">Browse the guide</a>'
-             : '<a class="btn big" href="/register.html">Get started, it\'s free</a>'}
+        <div class="hero-actions"><a class="play-disc" href="/browse.html" aria-label="Browse the guide"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21"/></svg></a>${me ? '<a class="text-act" href="/series.html">Pick a series</a>' : '<a class="text-act" href="/register.html">Get started, it\'s free</a>'}</div>
         <p class="hero-note">${s.titles} titles in ${s.series} series, with ${s.reviews} reviews from ${s.members} members.</p>
       </div>
     </section>
@@ -55,11 +54,9 @@ MG.ready.then(async () => {
       <div id="continue"></div><section class="flow" id="flow" hidden>
         
         <h2 id="flow-title"></h2>
-        <p class="mute flow-sub" id="flow-sub"></p>
         <div class="tabs" id="flow-series" role="group" aria-label="Choose a series"></div>
         <div class="tabs" id="flow-orders" role="group" aria-label="Choose an order"></div>
         <div class="flow-wrap"><ol class="flow-track" id="flow-track"></ol><div class="flow-fade"><button type="button" class="flow-arrow" id="flow-next" aria-label="Scroll viewing order">\u203a</button></div></div><p class="mute" id="flow-progress-note"></p><div class="progress" id="flow-progress" hidden><i></i></div>
-        <p class="flow-key"><span title="Watch in this order"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg> Watch in order</span><span title="Optional, safe to skip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" y1="5" x2="19" y2="19"/></svg> Optional</span></p>
         <p id="flow-link"></p>
       </section>
 
@@ -69,19 +66,14 @@ MG.ready.then(async () => {
           <span class="tile-title">${esc(x.series_name)}</span>
           <span class="mute">${plural(x.title_count, 'title')}</span>
         </a>`).join('')}</div>
-        <p style="margin-top:1rem"><a href="/series.html">See all series</a></p>` : ''}
-
-      <div class="features">
-        <div><h3>Pick a viewing order</h3><p>Release order, story order or a shortcut. Every series lays out its options and marks what is optional.</p><a href="/series.html">Explore series</a></div>
-        <div><h3>Rate and review</h3><p>Give titles a score from 1 to 10 and say what you thought. Your reviews are collected on your profile.</p><a href="${me ? '/profile.html' : '/register.html'}">${me ? 'Open your profile' : 'Create an account'}</a></div>
-        <div><h3>Browse by type or genre</h3><p>Search the whole guide, then narrow it down by movie, show, book or genre.</p><a href="/browse.html">Browse titles</a></div>
-      </div>
+        <p style="margin-top:1rem"><a class="text-act" href="/series.html">See all series</a></p>` : ''}
 
 
-      ${section('Top rated', '<a href="/browse.html?sort=rating">Browse all by rating</a>',
+
+      ${section('Top rated', '<a class="text-act" href="/browse.html?sort=rating">Browse all by rating</a>',
         d.topRated.length ? '<div class="tiles">' + d.topRated.map(tile).join('') + '</div>' : '')}
 
-      ${section('Newest releases', '<a href="/browse.html?sort=newest">Browse all by release date</a>',
+      ${section('Newest releases', '<a class="text-act" href="/browse.html?sort=newest">Browse all by release date</a>',
         d.newest.length ? '<div class="tiles">' + d.newest.map(tile).join('') + '</div>' : '')}
 
       ${section('Browse by genre', '',
@@ -125,7 +117,6 @@ MG.ready.then(async () => {
     const o = s.orders[cur.order] || s.orders[0];
     flow.hidden = false;
     $('#flow-title').innerHTML = 'Watch ' + esc(s.series_name) + ' in order';
-    $('#flow-sub').textContent = o.description || o.order_name || '';
     $('#flow-series').innerHTML = featured.map(x =>
       `<button type="button" data-s="${x.series_id}" aria-pressed="${x.series_id == cur.id}">${esc(x.series_name)}</button>`).join('');
     $('#flow-orders').innerHTML = s.orders.length > 1 ? s.orders.map((x, i) =>
@@ -138,7 +129,7 @@ MG.ready.then(async () => {
     $('#flow-progress i').style.width = (o.entries.length ? Math.round(done / o.entries.length * 100) : 0) + '%';
     $('#flow-progress-note').textContent = done + ' of ' + o.entries.length + ' watched';
     localStorage.setItem('flicker-last', JSON.stringify({ id: s.series_id, name: s.series_name, order: o.order_name }));
-    $('#flow-link').innerHTML = `<a href="/series.html?id=${s.series_id}">See every order for ${esc(s.series_name)}</a>`;
+    $('#flow-link').innerHTML = `<a class="text-act" href="/series.html?id=${s.series_id}">See every order for ${esc(s.series_name)}</a>`;
   }
 
   async function showSeries(id, order = 0) {
@@ -162,7 +153,7 @@ MG.ready.then(async () => {
   fetch('/api/me').then(r => r.json()).then(me => {
     if (!me || !me.username) return;
     try { const last = JSON.parse(localStorage.getItem('flicker-last') || 'null');
-      if (last && last.id) $('#continue').innerHTML = '<div class="continue"><div class="grow"><b>Continue ' + esc(last.name) + '</b><br><span class="mute">' + esc(last.order || '') + '</span></div><a class="btn" href="/series.html?id=' + last.id + '">Resume</a></div>';
+      if (last && last.id) $('#continue').innerHTML = '<div class="continue"><div class="grow"><b>Continue ' + esc(last.name) + '</b><br><span class="mute">' + esc(last.order || '') + '</span></div><a class="text-act" href="/series.html?id=' + last.id + '">Resume</a></div>';
     } catch (e) {}
   }).catch(() => {});
   if (startId) showSeries(startId);

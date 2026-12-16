@@ -6,15 +6,15 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
 <title>Browse: Flicker</title>
 </head>
 <body>
 <div id="site-header"></div>
 <main id="app" class="wrap"><p class="mute">Loading titles...</p></main>
 <div id="site-footer"></div>
-<script src="/site.js?v=7"></script>
+<script src="/site.js?v=9"></script>
 <script>
 
 const { $, esc, api, tile, plural } = MG;
@@ -24,7 +24,7 @@ const f = {
   q: p.get('q') || '',
   type: TYPES.includes(p.get('type')) ? p.get('type') : '',
   genre: p.get('genre') || '',
-  sort: SORTS.includes(p.get('sort')) ? p.get('sort') : 'title'
+  sort: SORTS.includes(p.get('sort')) ? p.get('sort') : 'rating'
 };
 let genres = [], seq = 0, timer;
 
@@ -35,15 +35,14 @@ async function init() {
   genres = Array.isArray(g) ? g : [];
   if (f.genre && !genres.includes(f.genre)) genres.push(f.genre);
   $('#app').innerHTML = `
-    <h1>Browse the guide</h1>
-    <p class="lede">Search by title, or narrow things down by type and genre.</p>
+    <h1>Browse <span id="browse-count"></span></h1>
     <div class="filters">
       <input id="q" type="search" placeholder="Search by title" aria-label="Search by title" value="${esc(f.q)}">
       <select id="genre" aria-label="Genre">${opt('', 'All genres', f.genre)}${genres.map(x => opt(x, x, f.genre)).join('')}</select>
       <select id="sort" aria-label="Sort by">${opt('title', 'Title A to Z', f.sort)}${opt('rating', 'Highest rated', f.sort)}${opt('newest', 'Newest first', f.sort)}</select>
     </div>
     <div class="type-chips" role="group" aria-label="Type">${[['','All'],['movie','Movies'],['show','Shows'],['book','Books']].map(([v,t]) => `<button type="button" data-type="${v}" aria-pressed="${f.type === v}">${t}</button>`).join('')}</div>
-    <div class="count"><span class="mute" id="count" aria-live="polite"></span><button type="button" class="quiet" id="clear" hidden>Clear filters</button></div>
+    <div class="count"><span class="mute" id="count" aria-live="polite"></span><button type="button" class="text-act" id="clear" hidden>Clear filters</button></div>
     <div id="results"></div>`;
   document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { f.type = b.dataset.type; document.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', x === b)); load(); });
   for (const k of ['q', 'genre', 'sort']) {
@@ -54,7 +53,7 @@ async function init() {
     };
   }
   $('#clear').onclick = () => {
-    Object.assign(f, { q: '', type: '', genre: '', sort: 'title' });
+    Object.assign(f, { q: '', type: '', genre: '', sort: 'rating' });
     for (const k of ['q','genre','sort']) $('#' + k).value = f[k]; document.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', x.dataset.type === ''));
     load();
   };
@@ -65,17 +64,17 @@ async function load() {
   const mine = ++seq;
   const qs = new URLSearchParams(f);
   const keep = new URLSearchParams();
-  for (const [k, v] of qs) if (v && !(k === 'sort' && v === 'title')) keep.set(k, v);
+  for (const [k, v] of qs) if (v && !(k === 'sort' && v === 'rating')) keep.set(k, v);
   history.replaceState(null, '', location.pathname + (keep.toString() ? '?' + keep : ''));
-  $('#clear').hidden = !(f.q || f.type || f.genre || f.sort !== 'title');
+  $('#clear').hidden = !(f.q || f.type || f.genre || f.sort !== 'rating');
 
   const rows = await api('/api/media?' + qs);
   if (mine !== seq) return;
   if (!Array.isArray(rows)) { $('#results').innerHTML = `<p class="err">${esc(rows.error || 'Something went wrong.')} Try again.</p>`; return; }
-  $('#count').textContent = plural(rows.length, 'title') + ' found';
+  $('#count').textContent = plural(rows.length, 'title'); const bc = $('#browse-count'); if (bc) bc.textContent = rows.length + ' titles';
   $('#results').innerHTML = rows.length
     ? `<div class="tiles">${rows.map(tile).join('')}</div>`
-    : '<div class="empty"><p>No titles match your search.</p><p class="mute">Try a different word, or clear a filter.</p></div>';
+    : '<div class="empty"><p>No titles match.</p></div>';
 }
 
 init();

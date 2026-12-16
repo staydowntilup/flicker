@@ -6,15 +6,15 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
 <title>Your profile: Flicker</title>
 </head>
 <body>
 <div id="site-header"></div>
 <main id="app" class="wrap"><p class="mute">Loading your profile...</p></main>
 <div id="site-footer"></div>
-<script src="/site.js?v=7"></script>
+<script src="/site.js?v=9"></script>
 <script>
 
 const { $, esc, api, score, plural, avatarFace } = MG;
@@ -49,7 +49,7 @@ async function load() {
           <button type="button" class="danger" data-del="${r.media_id}" data-title="${esc(r.title)}">Delete</button></span>
       </div>`).join('') : `<div class="panel"><p style="margin:0">You have not reviewed anything yet.</p>
         <p style="margin:.4rem 0 0"><a href="/browse.html">Browse titles</a> and rate the ones you have seen or read.</p></div>`}</div>
-    <form method="POST" action="/logout" style="margin-top:2rem"><button type="submit" class="btn ghost">Log out</button></form>`;
+    <form method="POST" action="/logout" style="margin-top:2rem"><button type="submit" class="text-act">Log out</button></form>`;
 
   $('#av-upload').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
@@ -61,6 +61,7 @@ async function load() {
       const r = await api('/api/avatar', { method: 'POST', body: JSON.stringify({ avatar: c.toDataURL('image/jpeg', 0.85) }) });
       if (r.error) alert(r.error); else location.reload();
     };
+    img.onerror = () => alert('That picture could not be read. Try a JPG or PNG.');
     img.src = URL.createObjectURL(f);
   };
   $('#mine').onclick = async e => {

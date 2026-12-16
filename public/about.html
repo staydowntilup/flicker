@@ -6,28 +6,22 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
 <title>About: Flicker</title>
 </head>
 <body>
 <div id="site-header"></div>
 <main id="app" class="wrap">
-  <h1>About Flicker</h1>
-  <p class="lede">Big series are hard to start. Flicker shows you where to begin, what order to go in, and which parts you can skip.</p>
-  <div class="prose">
-    <h2>Viewing orders</h2>
-    <p>Most series have more than one valid order. You can watch in release order. You can watch in story order. Some series also have a shortcut order. Each series page lists its orders. A title marked optional is safe to skip. The note under it says why.</p>
-    <h2>Ratings</h2>
-    <p>Members rate each title from 1 to 10. They can also write a review. The score on a title is the average rating. A score of 7 or higher is green. A score from 5 to 7 is orange. A score below 5 is red. A title with no reviews shows Not rated.</p>
-    <h2>Title types</h2>
+  <h1 style="font-size:clamp(2.4rem,6vw,4.2rem);max-width:14ch">Big series are hard to start. <em style="color:var(--amber)">Start here.</em></h1>
+  <div class="prose" style="display:grid;gap:1.6rem;margin-top:2.4rem;font-size:1.12rem">
+    <p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21"/></svg> Release order, story order, or a shortcut. Optional titles are marked, with the reason why.</p>
+    <p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Members rate titles 1 to 10. Green is 7 and up, orange 5 to 7, red below 5.</p>
     <p class="legend"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg> Movies</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg> Shows</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Books</span></p>
-    <h2>Accounts</h2>
-    <p>You can browse without an account. Create an account to rate and review titles. You can edit or delete your reviews from your profile at any time.</p>
-    <p><a class="btn" href="/browse.html">Browse titles</a> <a class="btn ghost" href="/register.html">Create an account</a></p>
   </div>
+  <p style="margin-top:2.4rem"><a class="play-disc" href="/browse.html" aria-label="Browse titles"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21"/></svg></a> <a class="text-act" href="/register.html" style="margin-left:1.2rem">Create an account</a></p>
 </main>
 <div id="site-footer"></div>
-<script src="/site.js?v=7"></script>
+<script src="/site.js?v=9"></script>
 </body>
 </html>

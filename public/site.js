@@ -35,7 +35,7 @@
   const score = (v, big) => {
     const n = Number(v);
     const size = big ? ' big' : '';
-    if (v == null || !isFinite(n) || n <= 0) return `<span class="score s-none${size}" title="Not rated yet">Not rated</span>`;
+    if (v == null || !isFinite(n) || n <= 0) return '';
     const c = n >= 7 ? 's-high' : n >= 5 ? 's-mid' : 's-low';
     return `<span class="score ${c}${size}" title="${n.toFixed(1)} out of 10">${n.toFixed(1)}</span>`;
   };
@@ -62,12 +62,15 @@
       const o = orders[tab];
       el.innerHTML = `<h2>${esc(heading)}</h2>
         ${orders.length > 1 ? `<div class="tabs">${orders.map((x, i) =>
-          `<button type="button" data-t="${i}" aria-pressed="${i === tab}">${esc(x.order_name)}</button>`).join('')}</div>` : `<h3>${esc(o.order_name)}</h3>`}
-        <p class="mute">${esc(o.description)}</p>
-        <ol class="path">${o.entries.map(e => `
+          `<button type="button" data-t="${i}" aria-pressed="${i === tab}">${esc(x.order_name)}</button>`).join('')}</div>` : ''}
+        <ol class="order-row">${o.entries.map(e => `
           <li class="${e.skip ? 'skip' : ''} ${e.media_id === hereId ? 'here' : ''}">
             <span class="n">${e.position}</span>
-            <span><a href="/media.html?id=${e.media_id}">${esc(e.title)}</a>${e.media_id === hereId ? ' (this title)' : ''}${e.skip ? `<br><span class="mute">Optional: ${esc(e.note || 'can be skipped')}</span>` : ''}</span>
+            <a href="/media.html?id=${e.media_id}">
+              <span class="tile-art">${cover(e.title, e.media_type || 'movie', '', mediaImg(e.media_id))}</span>
+              <span class="tile-title">${esc(e.title)}${e.media_id === hereId ? ' (this title)' : ''}</span>
+              ${e.skip ? `<span class="opt-note">Optional: ${esc(e.note || 'can be skipped')}</span>` : ''}
+            </a>
           </li>`).join('')}</ol>`;
     };
     el.onclick = e => { const b = e.target.closest('button[data-t]'); if (b) { tab = +b.dataset.t; draw(); } };
@@ -93,30 +96,29 @@
     if (hdr) hdr.outerHTML = `
       <a class="skip-link" href="#app">Skip to content</a>
       <header class="site-header"><div class="bar wrap">
-        <a class="brand" href="/"><img class="brand-logo" src="/images/logo.svg" alt="">Flicker</a>
+        <a class="brand" href="/" aria-label="Flicker home"><svg class="wordmark" viewBox="0 0 220 52" aria-hidden="true"><defs><path id="arch" d="M4 42 Q110 6 216 42"/></defs><text><textPath href="#arch" startOffset="50%" text-anchor="middle">FLICKER</textPath></text></svg></a>
         <button type="button" class="menu-btn avatar-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="avatar-face">?</span></button>
         <nav class="nav" id="site-nav" aria-label="Main">
           <span class="acct" id="acct"></span>
           ${nav}
-          <form class="hsearch" action="/browse.html" role="search">
-            <input name="q" type="search" placeholder="Search titles" aria-label="Search titles">
-            <button type="submit" class="hs-btn" aria-label="Search">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.7"/><path d="M10 10l4.5 4.5"/></svg>
-            </button>
-          </form>
         </nav>
-      </div></header>`;
+      </div></header><div class="menu-scrim" id="menu-scrim"></div>`;
     const ftr = $('#site-footer');
     if (ftr) ftr.outerHTML = `
       <footer class="site-footer"><div class="wrap foot">
-        <div><b>Flicker</b></div>
+        <div><a class="brand" href="/" aria-label="Flicker home"><svg class="wordmark" viewBox="0 0 220 52" aria-hidden="true"><defs><path id="arch-f" d="M4 42 Q110 6 216 42"/></defs><text><textPath href="#arch-f" startOffset="50%" text-anchor="middle">FLICKER</textPath></text></svg></a></div>
         <nav aria-label="Footer">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="/legal.html">Terms &amp; privacy</a><a id="foot-acct" href="/login.html">Log in</a></nav>
       </div></footer>`;
     const btn = $('.menu-btn');
-    if (btn) btn.onclick = () => {
-      const open = $('#site-nav').classList.toggle('open');
+    const scrim = $('#menu-scrim');
+    const setMenu = open => {
+      $('#site-nav').classList.toggle('open', open);
+      if (scrim) scrim.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open);
     };
+    if (btn) btn.onclick = () => setMenu(!$('#site-nav').classList.contains('open'));
+    if (scrim) scrim.onclick = () => setMenu(false);
+    document.querySelectorAll('#site-nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   }
 
   function renderAcct() {
@@ -127,7 +129,7 @@
          <div class="acct-menu"><div class="who">Signed in as ${esc(state.me)}</div>
          <a href="/profile.html">Profile</a><a href="/legal.html">Terms &amp; privacy</a>
          <form method="POST" action="/logout"><button type="submit">Sign out</button></form></div>`
-      : `<a href="/login.html">Log in</a><a class="btn" href="/register.html">Register</a>`;
+      : `<a href="/login.html">Log in</a><a class="text-act" href="/register.html">Register</a>`;
     const mb = document.querySelector('.menu-btn');
     if (mb) mb.innerHTML = avatarFace(state.avatar, state.me);
     const ab = el.querySelector('.acct-btn');
@@ -184,3 +186,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* hide-on-scroll header */
 (function(){let last=0;addEventListener('scroll',()=>{const h=document.querySelector('.site-header');if(!h)return;const y=scrollY;h.classList.toggle('hide',y>420&&y>last);last=y;},{passive:true});})();
+
+/* press ripple + reveal on scroll */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.play-disc,.avatar-btn,.auth button[type=submit]');
+  if (!b) return;
+  const r = b.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'ripple';
+  const d = Math.max(r.width, r.height);
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.append(s); setTimeout(() => s.remove(), 1500);
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('in')), { threshold: .12 });
+  const watch = () => document.querySelectorAll('main h2').forEach(el => {
+    if (!el.classList.contains('reveal')) { el.classList.add('reveal'); io.observe(el); }
+  });
+  watch();
+  new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
+});

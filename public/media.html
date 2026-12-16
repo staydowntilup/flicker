@@ -6,15 +6,15 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
 <title>Title: Flicker</title>
 </head>
 <body>
 <div id="site-header"></div>
 <main id="app" class="wrap"><p class="mute">Loading...</p></main>
 <div id="site-footer"></div>
-<script src="/site.js?v=7"></script>
+<script src="/site.js?v=9"></script>
 <script>
 
 const { $, esc, api, cover, score, meter, plural, tile, mountOrders } = MG;
@@ -22,7 +22,7 @@ const id = new URLSearchParams(location.search).get('id') || '';
 
 const notFound = () => {
   document.title = 'Title not found: Flicker';
-  $('#app').innerHTML = '<div class="empty"><h1>We could not find that title</h1><p class="mute">It may have been removed, or the link is wrong.</p><p><a class="btn" href="/browse.html">Browse all titles</a></p></div>';
+  $('#app').innerHTML = '<div class="empty"><h1>We could not find that title</h1><p><a class="text-act" href="/browse.html">Browse all titles</a></p></div>';
 };
 
 async function load() {
@@ -40,7 +40,7 @@ async function load() {
       ${cover(m.title, m.media_type, 'big', MG.mediaImg(m.media_id))}
       <div>
         <h1>${esc(m.title)}</h1>
-        <p class="mute">${esc(m.media_type)}${m.release_date ? ', released ' + esc(m.release_date) : ''}${m.series_name ? `, part of <a href="/series.html?id=${m.series_id}">${esc(m.series_name)}</a>` : ''}</p>
+        <p class="mute">${m.release_date ? esc(String(m.release_date).slice(0, 4)) : ''}${m.series_name ? ` · <a href="/series.html?id=${m.series_id}">${esc(m.series_name)}</a>` : ''}</p>
         <div class="facts">
           ${score(m.avg_rating, true)}
           <div>${meter(m.avg_rating)}<span class="mute">${m.review_count ? 'from ' + plural(m.review_count, 'review') : 'No reviews yet'}</span></div>
@@ -61,9 +61,9 @@ async function load() {
           ${mine ? '<button type="button" class="danger" id="del">Delete my review</button>' : ''}
           <span class="err" id="err" role="alert"></span>
         </div>
-      </form>` : `<p><a class="btn" href="/login.html?next=${next}">Log in to rate and review</a> <span class="mute">New here? <a href="/register.html">Create an account</a>.</span></p>`}
+      </form>` : `<p><a class="text-act" href="/login.html?next=${next}">Log in to rate and review</a></p>`}
     <h2>Reviews</h2>
-    ${m.reviews.map(r => `<div class="review">${score(r.rating)} <b>${esc(r.username)}</b> <span class="mute">${esc(r.review_date)}</span>${r.review_text ? '<p>' + esc(r.review_text) + '</p>' : ''}</div>`).join('') || '<p class="mute">No reviews yet. Be the first to share what you thought.</p>'}
+    ${m.reviews.map(r => `<div class="review">${score(r.rating)} <b>${esc(r.username)}</b> <span class="mute">${esc(r.review_date)}</span>${r.review_text ? '<p>' + esc(r.review_text) + '</p>' : ''}</div>`).join('') || '<p class="mute">No reviews yet.</p>'}
     ${m.related.length ? `<h2>More like this</h2><div class="tiles">${m.related.map(tile).join('')}</div>` : ''}`;
 
   mountOrders($('#orders'), m.orders, m.media_id, 'How to experience ' + (m.series_name || 'this series'));

@@ -6,15 +6,16 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
 <title>Create your account: Flicker</title>
 </head>
-<body>
+<body class="auth-page">
 <div id="site-header"></div>
+<div class="poster-wall" aria-hidden="true"><img src="/images/media/1.jpg" alt="" loading="lazy"><img src="/images/media/55.jpg" alt="" loading="lazy"><img src="/images/media/92.jpg" alt="" loading="lazy"><img src="/images/media/64.jpg" alt="" loading="lazy"><img src="/images/media/118.jpg" alt="" loading="lazy"><img src="/images/media/40.jpg" alt="" loading="lazy"><img src="/images/media/191.jpg" alt="" loading="lazy"><img src="/images/media/20.jpg" alt="" loading="lazy"><img src="/images/media/8.jpg" alt="" loading="lazy"><img src="/images/media/103.jpg" alt="" loading="lazy"><img src="/images/media/77.jpg" alt="" loading="lazy"><img src="/images/media/150.jpg" alt="" loading="lazy"></div><div class="poster-veil" aria-hidden="true"></div>
 <main id="app" class="wrap">
   <section class="auth">
-    <h1>Create your account</h1>
+    <h1>Start your list.</h1>
     <div id="msg"></div>
     <form action="/register" method="POST">
       <label for="username">Username</label>
@@ -25,13 +26,13 @@
       <label for="password">Password</label>
       <input type="password" id="password" name="password" required minlength="8" maxlength="200" autocomplete="new-password" aria-describedby="phelp">
       <p class="mute hint" id="phelp">At least 8 characters.</p>
-      <button type="submit">Create account</button>
+      <button type="submit"><span>Create account</span></button>
     </form>
     <p class="alt">Already registered? <a href="/login.html">Log in</a></p>
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="/site.js?v=7"></script>
+<script src="/site.js?v=9"></script>
 <script>
 
 const ERRORS = {
