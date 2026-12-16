@@ -133,8 +133,8 @@
     const mb = document.querySelector('.menu-btn');
     if (mb) mb.innerHTML = avatarFace(state.avatar, state.me);
     const ab = el.querySelector('.acct-btn');
-    if (ab) ab.onclick = (e) => { e.stopPropagation(); const o = el.classList.toggle('open'); ab.setAttribute('aria-expanded', o); };
-    document.addEventListener('click', () => el.classList.remove('open'));
+    if (ab) ab.onclick = (e) => { e.stopPropagation(); const o = el.classList.toggle('open'); ab.setAttribute('aria-expanded', o); document.body.classList.toggle('acct-dim', o); };
+    document.addEventListener('click', () => { el.classList.remove('open'); document.body.classList.remove('acct-dim'); });
     const f = $('#foot-acct');
     if (f) { f.textContent = state.me ? 'Profile' : 'Log in'; f.href = state.me ? '/profile.html' : '/login.html'; }
   }
