@@ -87,9 +87,11 @@ function hashPassword(password) {
 
 /* Check a typed password against the saved hash */
 function verifyPassword(password, stored) {
-  const [salt, hash] = stored.split(':');
+  const [salt, hash] = String(stored || '').split(':');
+  if (!salt || !/^[0-9a-f]+$/i.test(hash || '')) return false;
   const attempt = crypto.scryptSync(password, salt, 64);
-  return crypto.timingSafeEqual(attempt, Buffer.from(hash, 'hex'));
+  const saved = Buffer.from(hash, 'hex');
+  return saved.length === attempt.length && crypto.timingSafeEqual(attempt, saved);
 }
 
 /* Only allow redirects to pages on this site (blocks open redirects) */
@@ -203,6 +205,26 @@ app.post('/logout', (req, res) => {
 app.get('/logout', (req, res) => res.redirect('/'));
 app.get('/profile', (req, res) => res.redirect('/profile.html'));
 
+
+/* Sitemap and robots for search engines */
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send('User-agent: *\nAllow: /\nSitemap: https://flickerguide.com/sitemap.xml\n');
+});
+app.get('/sitemap.xml', wrap(async (req, res) => {
+  const base = 'https://flickerguide.com';
+  const pages = ['/', '/browse.html', '/series.html', '/mcu.html', '/about.html', '/legal.html'];
+  const [series, media] = await Promise.all([
+    pool.query('SELECT series_id FROM series ORDER BY series_id'),
+    pool.query('SELECT media_id FROM media ORDER BY media_id')
+  ]);
+  const urls = [...pages,
+    ...series.rows.map(r => `/series.html?id=${r.series_id}`),
+    ...media.rows.map(r => `/media.html?id=${r.media_id}`)];
+  res.type('application/xml').send(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map(u => `<url><loc>${base}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
+}));
+
 /* tells who is logged in */
 app.get('/api/me', wrap(async (req, res) => {
   if (!req.session.memberId) return res.json({ username: null, avatar: null });
@@ -210,12 +232,34 @@ app.get('/api/me', wrap(async (req, res) => {
   const r = await pool.query('SELECT avatar FROM member WHERE member_id = $1', [req.session.memberId]);
   res.json({ username: req.session.username || null, avatar: r.rows[0]?.avatar || null });
 }));
+/* Change the signed-in member's password after checking the current one */
+app.post('/api/change-password', wrap(async (req, res) => {
+  if (!req.session.memberId) return res.status(401).json({ error: 'Log in first.' });
+  const current = String(req.body?.currentPassword || '');
+  const next = String(req.body?.newPassword || '');
+  if (next.length < 8 || next.length > 200)
+    return res.status(400).json({ error: 'New password needs at least 8 characters.' });
+  if (next === current)
+    return res.status(400).json({ error: 'New password needs to be different from the current one.' });
+
+  const r = await pool.query('SELECT member_id, username, password_hash FROM member WHERE member_id = $1',
+    [req.session.memberId]);
+  if (!r.rows.length) return res.status(401).json({ error: 'Log in first.' });
+  if (!verifyPassword(current, r.rows[0].password_hash))
+    return res.status(400).json({ error: 'Current password is not right.' });
+
+  await pool.query('UPDATE member SET password_hash = $1 WHERE member_id = $2',
+    [hashPassword(next), req.session.memberId]);
+  /* Rotate the session id so the old one stops working */
+  await startSession(req, r.rows[0]);
+  res.json({ ok: true });
+}));
 app.post('/api/avatar', wrap(async (req, res) => {
   if (!req.session.memberId) return res.status(401).json({ error: 'Log in first.' });
   const a = String(req.body?.avatar || '');
   if (!/^(amber|teal|coral|violet|green|blue|pink|gold):(initial|film|rocket|star|bolt|moon|wave|flame)$/.test(a) &&
       !(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a) && a.length < 200000))
-    return res.status(400).json({ error: 'Pick a picture from the list.' });
+    return res.status(400).json({ error: 'That picture could not be saved. Try a JPG or PNG.' });
   await pool.query('ALTER TABLE member ADD COLUMN IF NOT EXISTS avatar TEXT');
   await pool.query('UPDATE member SET avatar = $1 WHERE member_id = $2', [a, req.session.memberId]);
   res.json({ ok: true, avatar: a });
