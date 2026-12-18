@@ -15,9 +15,9 @@
   /* A cover made from the title: same title always gets the same colours */
   const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
   const cover = (title, type, size = '', img = '') =>
-    `<div class="cover t-${esc(type)} ${size}" style="--h:${hue(title)}" aria-hidden="true">
-       <span class="cover-type">${esc(type)}</span><span class="cover-title">${esc(title)}</span>
-       ${img ? `<img class="cover-img" src="${esc(img)}.jpg" data-base="${esc(img)}" data-i="0" alt="" loading="lazy" onerror="MG.nextImg(this)">` : ''}
+    `<div class="cover t-${esc(type)} ${size}" style="--h:${hue(title)}" >
+       <span class="cover-type" aria-hidden="true">${esc(type)}</span><span class="cover-title">${esc(title)}</span>
+       ${img ? `<img class="cover-img" src="${esc(img)}.jpg" data-base="${esc(img)}" data-i="0" alt="${esc(title)} poster" loading="lazy" onerror="MG.nextImg(this)">` : ''}
        ${['movie','show','book'].includes(type) ? `<span class="cover-badge">${esc(type[0].toUpperCase() + type.slice(1))}</span>` : ''}</div>`;
 
   /* Real pictures are optional. Try jpg, png, webp, jpeg; if none exist, the generated cover shows. */

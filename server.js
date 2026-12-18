@@ -135,15 +135,33 @@ async function getOrders(seriesId) {
   return r.rows;
 }
 
+
+/* Spam protection: simple per-address rate limit on account and review posts */
+app.set('trust proxy', 1);
+const hits = new Map();
+function rateLimit(max, windowMs) {
+  return (req, res, next) => {
+    const key = req.ip + ' ' + req.path;
+    const now = Date.now();
+    const list = (hits.get(key) || []).filter(t => now - t < windowMs);
+    if (list.length >= max) {
+      if (req.path.startsWith('/api/')) return res.status(429).json({ error: 'Too many tries. Wait a bit and try again.' });
+      return res.redirect(req.path + '.html?error=slow');
+    }
+    list.push(now); hits.set(key, list); next();
+  };
+}
+
 /* ---------- Accounts ---------- */
 
 /* POST /register - make a new member, sign them in, and open their profile */
-app.post('/register', async (req, res) => {
+app.post('/register', rateLimit(5, 60*60*1000), async (req, res) => {
   const username = String(req.body.username || '').trim();
   const email = String(req.body.email || '').trim();
   const password = String(req.body.password || '');
   const back = code => res.redirect('/register.html?error=' + code);
 
+  if (req.body.website) return back('missing'); /* honeypot: people never see this field */
   if (!username || !email || !password) return back('missing');
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return back('username');
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return back('email');
@@ -165,7 +183,7 @@ app.post('/register', async (req, res) => {
 });
 
 /* POST /login - check the password and start a session */
-app.post('/login', async (req, res) => {
+app.post('/login', rateLimit(20, 15*60*1000), async (req, res) => {
   const { username, password } = req.body;
   const next = safeNext(req.body.next);
   const fail = code => res.redirect('/login.html?error=' + code + (next ? '&next=' + encodeURIComponent(next) : ''));
@@ -427,7 +445,7 @@ app.get('/api/series/:id', wrap(async (req, res) => {
 /* ---------- Reviews ---------- */
 
 /* members can add or update their own review */
-app.post('/api/reviews', wrap(async (req, res) => {
+app.post('/api/reviews', rateLimit(30, 60*60*1000), wrap(async (req, res) => {
   /* The member id comes from the session */
   if (!req.session.memberId) return res.status(401).json({ error: 'Please log in to post a review.' });
 

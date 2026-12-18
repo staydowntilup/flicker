@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=11">
+<link rel="stylesheet" href="/style.css?v=12">
 <title>Create your account: Flicker</title>
 </head>
 <body class="auth-page">
@@ -26,13 +26,14 @@
       <label for="password">Password</label>
       <input type="password" id="password" name="password" required minlength="8" maxlength="200" autocomplete="new-password" aria-describedby="phelp">
       <p class="mute hint" id="phelp">At least 8 characters.</p>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button type="submit"><span>Create account</span></button>
     </form>
     <p class="alt">Already registered? <a href="/login.html">Log in</a></p>
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="/site.js?v=11"></script>
+<script src="/site.js?v=12"></script>
 <script>
 
 const ERRORS = {
@@ -40,6 +41,7 @@ const ERRORS = {
   username: 'Usernames are 3 to 30 characters: letters, numbers, dots, dashes and underscores.',
   email: 'Enter a valid e-mail address, like name@example.com.',
   password: 'Passwords need at least 8 characters.',
+  slow: 'Too many tries. Wait a bit and try again.',
   taken: 'That username or e-mail is already registered. Try a different one, or log in.',
   server: 'Something went wrong on our end. Try again in a moment.'
 };

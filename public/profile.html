@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=11">
+<link rel="stylesheet" href="/style.css?v=12">
 <title>Your profile: Flicker</title>
 </head>
 <body>
 <div id="site-header"></div>
 <main id="app" class="wrap"><p class="mute">Loading your profile...</p></main>
 <div id="site-footer"></div>
-<script src="/site.js?v=11"></script>
+<script src="/site.js?v=12"></script>
 <script>
 
 const { $, esc, api, score, plural, avatarFace } = MG;
@@ -49,6 +49,17 @@ async function load() {
           <button type="button" class="danger" data-del="${r.media_id}" data-title="${esc(r.title)}">Delete</button></span>
       </div>`).join('') : `<div class="panel"><p style="margin:0">You have not reviewed anything yet.</p>
         <p style="margin:.4rem 0 0"><a href="/browse.html">Browse titles</a> and rate the ones you have seen or read.</p></div>`}</div>
+    <h2 style="margin-top:2rem">Change password</h2>
+    <form id="change-password" class="panel auth" style="max-width:28rem" autocomplete="off">
+      <label for="cp-current">Current password</label>
+      <input id="cp-current" type="password" autocomplete="current-password" required>
+      <label for="cp-new">New password</label>
+      <input id="cp-new" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="cp-confirm">New password again</label>
+      <input id="cp-confirm" type="password" autocomplete="new-password" minlength="8" required>
+      <p id="cp-msg" class="mute" role="status" aria-live="polite"></p>
+      <button type="submit">Change password</button>
+    </form>
     <form method="POST" action="/logout" style="margin-top:2rem"><button type="submit" class="text-act">Log out</button></form>`;
 
   $('#av-upload').onchange = e => {
@@ -63,6 +74,18 @@ async function load() {
     };
     img.onerror = () => alert('That picture could not be read. Try a JPG or PNG.');
     img.src = URL.createObjectURL(f);
+  };
+  $('#change-password').onsubmit = async e => {
+    e.preventDefault();
+    const msg = $('#cp-msg'), btn = e.target.querySelector('button');
+    const currentPassword = $('#cp-current').value, newPassword = $('#cp-new').value;
+    if (newPassword !== $('#cp-confirm').value) { msg.textContent = 'New passwords do not match.'; return; }
+    btn.disabled = true; msg.textContent = 'Changing...';
+    const r = await api('/api/change-password', { method: 'POST', body: JSON.stringify({ currentPassword, newPassword }) });
+    btn.disabled = false;
+    if (r.error) { msg.textContent = r.error; return; }
+    e.target.reset();
+    msg.textContent = 'Password changed. Use the new one next time you log in.';
   };
   $('#mine').onclick = async e => {
     const b = e.target.closest('button[data-del]');
